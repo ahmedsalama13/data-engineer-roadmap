@@ -682,3 +682,332 @@
         .kpi-num {
             font-size: 1.2rem;
             font-weight: 900;
+color: ${st.colorHex}; padding-bottom: 0.45rem; border-bottom: 1px solid var(--border-subtle);">
+                            ${escapeHtml(st.title)} ${st.deliverableDone ? '— [المخرج العملي مكتمل]' : ''}
+                        </h3>
+                        ${relevantMods.map(m => {
+                            const doneSubs = m.subtasks.filter(s => s.done).length;
+                            return `
+                                <div class="log-card">
+                                    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; align-items: center;">
+                                        <strong style="font-size: 1rem;">${m.completed ? '✅' : '📌'} ${escapeHtml(m.title)}</strong>
+                                        <div style="display: flex; gap: 0.45rem; align-items: center;">
+                                            <span class="badge-pill badge-prog">${escapeHtml(m.mastery)}</span>
+                                            <span class="badge-pill badge-none ltr">${doneSubs}/${m.subtasks.length}</span>
+                                        </div>
+                                    </div>
+                                    ${m.notes && m.notes.trim() ? `
+                                        <div class="log-note-box">${escapeHtml(m.notes.trim())}</div>
+                                    ` : `<div style="font-size: 0.82rem; color: var(--text-muted);">لم يتم تدوين ملاحظات لهذه المهارة بعد.</div>`}
+                                    ${m.links && m.links.length > 0 ? `
+                                        <div class="saved-links-list">
+                                            ${m.links.map(l => {
+                                                const href = /^https?:\/\//i.test(l.url) ? l.url : 'https://' + l.url;
+                                                return `<span class="saved-link-tag"><a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.title || l.url)} ↗</a></span>`;
+                                            }).join('')}
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            }).join('');
+
+            if (!anyContent) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 2.5rem 1rem; border: 1.5px dashed var(--border-main); border-radius: 16px; color: var(--text-muted);">
+                        <p style="font-weight: 800; color: var(--text-primary); margin-bottom: 0.35rem;">سجل التعلم فارغ حالياً</p>
+                        <p style="font-size: 0.88rem;">ابدأ بإنجاز المهام أو كتابة ملاحظاتك تحت أي مهارة في الخارطة التفاعلية وستظهر هنا تلقائياً.</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = html;
+            }
+        }
+
+        function generateMarkdownReport() {
+            const stats = getGlobalStats();
+            let md = `# خارطة طريق مهندس البيانات | BIS الى Senior Data Engineer — Ahmed Salama\n\n`;
+            md += `- **Name:** Ahmed Salama\n`;
+            md += `- **Track:** BIS → Senior Data Engineer\n`;
+            md += `- **Export Date:** ${new Date().toLocaleDateString('en-CA')}\n`;
+            md += `- **Overall Readiness:** ${stats.pct}%\n`;
+            md += `- **Completed Stages:** ${stats.stagesDone} / ${stats.stagesTotal}\n`;
+            md += `- **Completed Modules:** ${stats.modulesDone} / ${stats.modulesTotal}\n`;
+            md += `- **Completed Practical Tasks:** ${stats.subtasksDone} / ${stats.subtasksTotal}\n`;
+            md += `- **50 SQL Problems Challenge:** ${state.sqlSolved} / 50\n\n---\n\n`;
+
+            state.stages.forEach(st => {
+                md += `## ${st.title} (${st.duration})\n`;
+                md += `- **المخرج العملي المطلوب:** ${st.deliverableDone ? '[x]' : '[ ]'} ${st.deliverable}\n\n`;
+                st.modules.forEach(m => {
+                    md += `### ${m.completed ? '[x]' : '[ ]'} ${m.title} — [${m.mastery}]\n`;
+                    m.subtasks.forEach(s => {
+                        md += `- ${s.done ? '[x]' : '[ ]'} ${s.text}\n`;
+                    });
+                    if (m.notes && m.notes.trim()) {
+                        md += `\n**ما تعلمته من هذه المهارة:**\n${m.notes.trim()}\n`;
+                    }
+                    if (m.links && m.links.length > 0) {
+                        md += `\n**الروابط والمصادر:**\n`;
+                        m.links.forEach(l => {
+                            md += `- [${l.title || l.url}](${l.url})\n`;
+                        });
+                    }
+                    md += `\n`;
+                });
+                md += `---\n\n`;
+            });
+            return md;
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toastMessage');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            setTimeout(() => el.classList.add('hidden'), 3200);
+        }
+
+        function copyMarkdownReport() {
+            const md = generateMarkdownReport();
+            const ta = document.createElement('textarea');
+            ta.value = md;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('تم نسخ التقرير الكامل بصيغة Markdown إلى الحافظة!');
+        }
+
+        function downloadMarkdownFile() {
+            const md = generateMarkdownReport();
+            const blob = new Blob([md], { type: 'text/markdown;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Ahmed_Salama_BIS_to_Senior_Data_Engineer_${new Date().toISOString().slice(0, 10)}.md`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('تم تحميل ملف التقرير (.md) بنجاح!');
+        }
+
+        function exportJsonFile() {
+            const payload = {
+                owner: 'Ahmed Salama',
+                track: 'BIS to Senior Data Engineer',
+                exportedAt: new Date().toISOString(),
+                stages: state.stages,
+                sqlSolved: state.sqlSolved
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Ahmed_Salama_Roadmap_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('تم تصدير النسخة الاحتياطية (JSON) بنجاح!');
+        }
+
+        function importJsonFile(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (data && Array.isArray(data.stages)) {
+                        state.stages = data.stages;
+                        if (typeof data.sqlSolved === 'number') state.sqlSolved = data.sqlSolved;
+                        persistState();
+                        renderAll();
+                        showToast('تم استيراد النسخة الاحتياطية واستعادة بياناتك بنجاح!');
+                    }
+                } catch (err) {
+                    showToast('تعذر قراءة الملف؛ يرجى اختيار ملف JSON صالح.');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        // Confirmation Modal Handlers
+        function openResetModal() {
+            const modal = document.getElementById('resetModal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById('resetModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function confirmResetAll() {
+            state.stages = JSON.parse(JSON.stringify(INITIAL_STAGES));
+            state.sqlSolved = 0;
+            state.studyDays = 0;
+            state.poll = {
+                selectedOption: '',
+                highlights: [],
+                reflection: '',
+                submitted: false,
+                submittedAt: ''
+            };
+            persistState();
+            renderAll();
+            closeResetModal();
+            showToast('تمت إعادة ضبط الخارطة بالكامل.');
+        }
+
+        // ==================== INTERACTIVE CAREER POLL LOGIC ====================
+        function selectPollOption(optionId) {
+            state.poll.selectedOption = optionId;
+            const msgEl = document.getElementById('pollValidationMsg');
+            if (msgEl) msgEl.textContent = '';
+            renderCareerPoll();
+        }
+
+        function togglePollHighlight(chipLabel) {
+            const idx = state.poll.highlights.indexOf(chipLabel);
+            if (idx > -1) state.poll.highlights.splice(idx, 1);
+            else state.poll.highlights.push(chipLabel);
+            renderCareerPoll();
+        }
+
+        function submitCareerPoll() {
+            if (!state.poll.selectedOption) {
+                const msgEl = document.getElementById('pollValidationMsg');
+                if (msgEl) msgEl.textContent = 'من فضلك اختر أحد التقييمات الخمسة أولاً قبل التسجيل.';
+                return;
+            }
+            const refInput = document.getElementById('pollReflectionInput');
+            state.poll.reflection = refInput ? refInput.value.trim() : state.poll.reflection;
+            state.poll.submitted = true;
+            state.poll.submittedAt = new Date().toLocaleString('ar-EG', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            persistState();
+            renderCareerPoll();
+        }
+
+        function editCareerPoll() {
+            state.poll.submitted = false;
+            renderCareerPoll();
+        }
+
+        function renderCareerPoll() {
+            const formView = document.getElementById('pollFormView');
+            const resultView = document.getElementById('pollResultView');
+            if (!formView || !resultView) return;
+
+            if (state.poll.submitted && state.poll.selectedOption) {
+                const chosen = POLL_OPTIONS.find(o => o.id === state.poll.selectedOption) || POLL_OPTIONS[0];
+                formView.classList.add('hidden');
+                resultView.classList.remove('hidden');
+
+                resultView.innerHTML = `
+                    <div class="poll-result-card">
+                        <div class="poll-result-top">
+                            <div>
+                                <div style="font-size: 0.8rem; font-weight: 800; color: #10b981; margin-bottom: 0.25rem;">
+                                    ✅ تم تسجيل تقييمك بنجاح • <span class="ltr">${escapeHtml(state.poll.submittedAt)}</span>
+                                </div>
+                                <h3 style="font-size: 1.2rem; font-weight: 900; color: var(--text-primary);">
+                                    ${escapeHtml(chosen.title)}
+                                </h3>
+                                <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 0.15rem;">
+                                    ${escapeHtml(chosen.desc)}
+                                </p>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.65rem;">
+                                <span class="poll-score-pill ltr">Impact: ${chosen.score}%</span>
+                                <button type="button" class="btn btn-secondary" onclick="editCareerPoll()">تعديل إجابتي</button>
+                            </div>
+                        </div>
+
+                        <div class="progress-bg" style="height: 10px;">
+                            <div class="progress-bar-fill" style="width: ${chosen.score}%; background: linear-gradient(90deg, #3b82f6, #8b5cf6, #10b981);"></div>
+                        </div>
+
+                        ${state.poll.highlights.length > 0 ? `
+                            <div>
+                                <div style="font-size: 0.82rem; font-weight: 800; color: var(--text-muted); margin-bottom: 0.45rem;">أبرز العناصر المؤثرة في رحلتك:</div>
+                                <div class="poll-chips-row">
+                                    ${state.poll.highlights.map(h => `<span class="poll-chip active" style="cursor: default;">✓ ${escapeHtml(h)}</span>`).join('')}
+                                </div>
+                            </div>
+                        ` : ''}
+
+                        ${state.poll.reflection ? `
+                            <div class="log-note-box">
+                                <strong style="color: #60a5fa; display: block; margin-bottom: 0.25rem;">رسالتك لنفسك في الرحلة القادمة:</strong>
+                                ${escapeHtml(state.poll.reflection)}
+                            </div>
+                        ` : ''}
+
+                        <div class="poll-encourage-box">
+                            ${escapeHtml(chosen.message)}
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            resultView.classList.add('hidden');
+            formView.classList.remove('hidden');
+
+            const optionsGrid = document.getElementById('pollOptionsGrid');
+            if (optionsGrid) {
+                optionsGrid.innerHTML = POLL_OPTIONS.map(opt => {
+                    const isSel = state.poll.selectedOption === opt.id;
+                    return `
+                        <button type="button" class="poll-option-card ${isSel ? 'selected' : ''}" onclick="selectPollOption('${opt.id}')">
+                            <div class="poll-option-main">
+                                <span class="poll-option-title">${escapeHtml(opt.title)}</span>
+                                <span class="poll-option-desc">${escapeHtml(opt.desc)}</span>
+                            </div>
+                            <span class="poll-check-circle" aria-hidden="true">✓</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            const highlightsRow = document.getElementById('pollHighlightsRow');
+            if (highlightsRow) {
+                highlightsRow.innerHTML = POLL_HIGHLIGHTS.map(chip => {
+                    const isActive = state.poll.highlights.includes(chip);
+                    return `
+                        <button type="button" class="poll-chip ${isActive ? 'active' : ''}" onclick="togglePollHighlight('${chip}')">
+                            ${isActive ? '✓ ' : '+ '}${escapeHtml(chip)}
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            const refInput = document.getElementById('pollReflectionInput');
+            if (refInput && document.activeElement !== refInput) {
+                refInput.value = state.poll.reflection || '';
+            }
+        }
+
+        function renderAll() {
+            renderDashboard();
+            renderRoadmap();
+            renderSummaryTable();
+            renderJournal();
+            renderCareerPoll();
+        }
+    </script>
+</body> 
+</html>
+```
