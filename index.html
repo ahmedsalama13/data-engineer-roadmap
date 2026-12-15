@@ -1,1064 +1,3402 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>خارطة طريق مهندس البيانات | Data Engineer Interactive Roadmap</title>
-  <style>
-    :root {
-      --bg: #f4f6fb;
-      --surface: #ffffff;
-      --surface-alt: #f8fafc;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --border: #e2e8f0;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --primary-soft: rgba(37, 99, 235, 0.1);
-      --success: #10b981;
-      --success-soft: rgba(16, 185, 129, 0.12);
-      --warning: #f59e0b;
-      --danger: #ef4444;
-      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-      --radius: 14px;
-    }
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خارطة طريق مهندس البيانات | BIS الى Senior Data Engineer | Ahmed Salama</title>
 
-    [data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-alt: #1e293b;
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --border: #1f2937;
-      --primary: #3b82f6;
-      --primary-hover: #60a5fa;
-      --primary-soft: rgba(59, 130, 246, 0.16);
-      --success: #10b981;
-      --success-soft: rgba(16, 185, 129, 0.16);
-      --shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
-    }
+    <style>
+        /* ==================== DESIGN TOKENS & ORIGINAL STAGE PALETTES ==================== */
+        :root {
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-card-alt: #f1f5f9;
+            --bg-hover: #e2e8f0;
+            --border-main: #cbd5e1;
+            --border-subtle: #e2e8f0;
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+            /* Signature Stage Colors */
+            --stage-1: #3b82f6;
+            --stage-1-end: #6366f1;
+            --stage-1-soft: rgba(59, 130, 246, 0.12);
+            --stage-1-border: rgba(59, 130, 246, 0.35);
 
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      transition: background-color 0.25s ease, color 0.25s ease;
-      padding-bottom: 4rem;
-    }
+            --stage-2: #8b5cf6;
+            --stage-2-end: #a855f7;
+            --stage-2-soft: rgba(139, 92, 246, 0.12);
+            --stage-2-border: rgba(139, 92, 246, 0.35);
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 1.25rem;
-    }
+            --stage-3: #10b981;
+            --stage-3-end: #14b8a6;
+            --stage-3-soft: rgba(16, 185, 129, 0.12);
+            --stage-3-border: rgba(16, 185, 129, 0.35);
 
-    /* Header */
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 1.5rem 0;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      box-shadow: var(--shadow);
-    }
+            --stage-4: #f59e0b;
+            --stage-4-end: #f97316;
+            --stage-4-soft: rgba(245, 158, 11, 0.12);
+            --stage-4-border: rgba(245, 158, 11, 0.35);
 
-    .header-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
+            --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 10px 28px -6px rgba(15, 23, 42, 0.08);
+            --shadow-lg: 0 20px 44px -10px rgba(15, 23, 42, 0.12);
+        }
 
-    .brand h1 {
-      font-size: 1.4rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
+        html.dark {
+            --bg-body: #0b1120;
+            --bg-card: #131c31;
+            --bg-card-alt: #19243e;
+            --bg-hover: #223052;
+            --border-main: #283655;
+            --border-subtle: #1e2a45;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
 
-    .brand p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-top: 0.2rem;
-    }
+            --stage-1-soft: rgba(59, 130, 246, 0.16);
+            --stage-1-border: rgba(59, 130, 246, 0.4);
+            --stage-2-soft: rgba(139, 92, 246, 0.16);
+            --stage-2-border: rgba(139, 92, 246, 0.4);
+            --stage-3-soft: rgba(16, 185, 129, 0.16);
+            --stage-3-border: rgba(16, 185, 129, 0.4);
+            --stage-4-soft: rgba(245, 158, 11, 0.16);
+            --stage-4-border: rgba(245, 158, 11, 0.4);
 
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      align-items: center;
-    }
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+            --shadow-md: 0 12px 30px -6px rgba(0, 0, 0, 0.5);
+            --shadow-lg: 0 24px 48px -10px rgba(0, 0, 0, 0.65);
+        }
 
-    button, .btn {
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 0.5rem 0.9rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      transition: all 0.2s ease;
-    }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-    button:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
+        body {
+            font-family: 'Segoe UI', 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            line-height: 1.65;
+            min-height: 100vh;
+            transition: background-color 0.25s ease, color 0.25s ease;
+            overflow-x: hidden;
+        }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
+        .ltr {
+            direction: ltr;
+            display: inline-block;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Segoe UI', monospace;
+        }
 
-    .btn-primary:hover {
-      background: var(--primary-hover);
-      color: #fff;
-    }
+        .container {
+            width: 100%;
+            max-width: 1260px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
 
-    .btn-danger:hover {
-      border-color: var(--danger);
-      color: var(--danger);
-    }
+        @media (min-width: 768px) {
+            .container { padding: 0 1.75rem; }
+        }
 
-    [data-theme="dark"] #themeToggle {
-      border-color: rgba(251, 191, 36, 0.45);
-      box-shadow: 0 0 14px rgba(251, 191, 36, 0.22);
-      color: #fde68a;
-    }
+        /* ==================== TOP NAVIGATION BAR ==================== */
+        .topbar {
+            position: relative;
+            z-index: 10;
+            background: rgba(19, 28, 49, 0.92);
+            border-bottom: 1px solid var(--border-main);
+        }
 
-    /* Dashboard KPIs */
-    .dashboard {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 1rem;
-      margin: 1.75rem 0;
-    }
+        html:not(.dark) .topbar {
+            background: rgba(255, 255, 255, 0.95);
+        }
 
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.25rem;
-      box-shadow: var(--shadow);
-    }
+        html:not(.dark) .topbar {
+            background: rgba(255, 255, 255, 0.9);
+        }
 
-    .kpi-label {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
+        .topbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            min-height: 68px;
+            padding: 0.5rem 0;
+            flex-wrap: wrap;
+        }
 
-    .kpi-value {
-      font-size: 1.85rem;
-      font-weight: 800;
-      margin: 0.35rem 0;
-      color: var(--primary);
-    }
+        .brand-area {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+        }
 
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      background: var(--surface-alt);
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
+        .brand-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6, #10b981);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+        }
 
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--primary), var(--success));
-      width: 0%;
-      transition: width 0.35s ease;
-    }
+        .brand-text-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.25rem;
+        }
 
-    /* SQL 50 Challenge Controls */
-    .sql-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      margin-top: 0.5rem;
-    }
+        .brand-name {
+            font-family: 'Cairo', 'Tajawal', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            font-weight: 800;
+            font-size: 1.4rem;
+            line-height: 1.25;
+            color: var(--text-primary);
+            letter-spacing: -0.2px;
+        }
 
-    .sql-btns {
-      display: flex;
-      gap: 0.35rem;
-    }
+        @media (min-width: 768px) {
+            .brand-name {
+                font-size: 1.62rem;
+            }
+        }
 
-    .sql-btns button {
-      padding: 0.25rem 0.65rem;
-      font-size: 1rem;
-      font-weight: 700;
-    }
+        .brand-sub-track {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            direction: ltr;
+            unicode-bidi: isolate;
+            font-family: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            color: var(--text-secondary);
+        }
 
-    .badge-complete {
-      background: var(--success-soft);
-      color: var(--success);
-      padding: 0.2rem 0.6rem;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-    }
+        .brand-sub-track .track-from {
+            color: #60a5fa;
+            font-weight: 800;
+        }
 
-    /* Phase Filter Tabs */
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.5rem;
-    }
+        html:not(.dark) .brand-sub-track .track-from {
+            color: #2563eb;
+        }
 
-    .tab-btn {
-      padding: 0.55rem 1.1rem;
-      border-radius: 999px;
-      background: var(--surface);
-    }
+        .brand-sub-track .track-arrow {
+            display: inline-flex;
+            align-items: center;
+            color: #8b5cf6;
+        }
 
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
+        .brand-sub-track .track-to {
+            color: #34d399;
+            font-weight: 800;
+        }
 
-    /* Phase & Module Cards */
-    .phase-section {
-      margin-bottom: 2.25rem;
-    }
+        html:not(.dark) .brand-sub-track .track-to {
+            color: #059669;
+        }
 
-    .phase-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-      padding-bottom: 0.6rem;
-      border-bottom: 2px solid var(--border);
-    }
+        .topbar-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
 
-    .phase-title {
-      font-size: 1.2rem;
-      font-weight: 800;
-    }
+        .autosave-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.38rem 0.8rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            background: var(--stage-3-soft);
+            color: #10b981;
+            border: 1px solid var(--stage-3-border);
+        }
 
-    .phase-meta {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      background: var(--surface);
-      padding: 0.3rem 0.8rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-    }
+        .autosave-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 8px #10b981;
+        }
 
-    .modules-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.1rem;
-    }
+        /* ==================== BUTTONS ==================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.55rem 1.05rem;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            text-decoration: none;
+        }
 
-    .module-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.25rem;
-      box-shadow: var(--shadow);
-      transition: border-color 0.2s ease;
-    }
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
+        }
 
-    .module-card.completed {
-      border-color: var(--success);
-    }
+        .btn-primary:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
 
-    .module-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.75rem;
-      margin-bottom: 0.9rem;
-    }
+        .btn-secondary {
+            background: var(--bg-card-alt);
+            color: var(--text-primary);
+            border-color: var(--border-main);
+        }
 
-    .module-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
+        .btn-secondary:hover {
+            background: var(--bg-hover);
+        }
 
-    .module-en {
-      display: inline-block;
-      font-size: 0.78rem;
-      color: var(--primary);
-      background: var(--primary-soft);
-      padding: 0.15rem 0.55rem;
-      border-radius: 6px;
-      margin-top: 0.25rem;
-      font-weight: 600;
-      direction: ltr;
-    }
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.12);
+            color: #ef4444;
+            border-color: rgba(239, 68, 68, 0.35);
+        }
 
-    .module-status {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
+        .btn-danger:hover {
+            background: #ef4444;
+            color: #ffffff;
+        }
 
-    /* Tasks List */
-    .task-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      margin-bottom: 1rem;
-    }
+        .btn-icon {
+            width: 42px;
+            height: 42px;
+            padding: 0;
+            position: relative;
+            overflow: visible;
+            border-radius: 13px;
+        }
 
-    .task-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.65rem;
-      padding: 0.55rem 0.75rem;
-      border-radius: 10px;
-      background: var(--surface-alt);
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
+        /* Luminous Golden Sun Glow in Dark Mode */
+        @keyframes sunHaloPulse {
+            0%, 100% {
+                box-shadow: 0 0 14px rgba(251, 191, 36, 0.45), 0 0 28px rgba(245, 158, 11, 0.25), inset 0 0 12px rgba(253, 224, 71, 0.25);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 22px rgba(253, 224, 71, 0.72), 0 0 40px rgba(245, 158, 11, 0.45), inset 0 0 16px rgba(253, 224, 71, 0.4);
+                transform: scale(1.03);
+            }
+        }
 
-    .task-item:hover {
-      background: var(--primary-soft);
-    }
+        @keyframes sunRaysSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
 
-    .task-item input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      margin-top: 0.2rem;
-      accent-color: var(--success);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
+        html.dark .theme-toggle-btn {
+            background: radial-gradient(circle at center, rgba(253, 224, 71, 0.34) 0%, rgba(245, 158, 11, 0.14) 55%, rgba(19, 28, 49, 0.9) 100%);
+            border: 1.5px solid rgba(251, 191, 36, 0.65);
+            color: #fde047;
+            animation: sunHaloPulse 3s ease-in-out infinite;
+        }
 
-    .task-item.done span {
-      text-decoration: line-through;
-      color: var(--text-muted);
-    }
+        html.dark .theme-toggle-btn::before {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(253, 224, 71, 0.28) 0%, rgba(245, 158, 11, 0.08) 55%, transparent 75%);
+            pointer-events: none;
+            z-index: -1;
+        }
 
-    /* Knowledge Journal & Resources Drawer */
-    .journal-toggle {
-      width: 100%;
-      justify-content: space-between;
-      background: var(--surface-alt);
-      border-style: dashed;
-    }
+        html.dark .theme-toggle-btn:hover {
+            border-color: #fde047;
+            box-shadow: 0 0 26px rgba(253, 224, 71, 0.85), 0 0 46px rgba(245, 158, 11, 0.55), inset 0 0 18px rgba(253, 224, 71, 0.45);
+        }
 
-    .journal-panel {
-      display: none;
-      margin-top: 0.9rem;
-      padding-top: 0.9rem;
-      border-top: 1px solid var(--border);
-      gap: 1rem;
-      flex-direction: column;
-    }
+        .sun-glow-svg {
+            color: #fde047;
+            filter: drop-shadow(0 0 6px rgba(253, 224, 71, 0.95)) drop-shadow(0 0 14px rgba(245, 158, 11, 0.85));
+            animation: sunRaysSpin 28s linear infinite;
+        }
 
-    .journal-panel.open {
-      display: flex;
-    }
+        html:not(.dark) .theme-toggle-btn {
+            background: radial-gradient(circle at center, rgba(99, 102, 241, 0.14) 0%, rgba(241, 245, 249, 0.95) 75%);
+            border: 1.5px solid rgba(99, 102, 241, 0.4);
+            color: #4f46e5;
+            box-shadow: 0 0 14px rgba(99, 102, 241, 0.2);
+        }
 
-    .journal-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      align-items: center;
-      justify-content: space-between;
-    }
+        html:not(.dark) .theme-toggle-btn:hover {
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.35);
+            border-color: #6366f1;
+        }
 
-    select, input[type="text"], input[type="url"], textarea {
-      font-family: inherit;
-      font-size: 0.88rem;
-      padding: 0.55rem 0.75rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-    }
+        .moon-glow-svg {
+            filter: drop-shadow(0 0 6px rgba(99, 102, 241, 0.55));
+        }
 
-    textarea {
-      width: 100%;
-      min-height: 85px;
-      resize: vertical;
-    }
+        /* ==================== HERO SECTION ==================== */
+        .main-content {
+            padding-top: 1.75rem;
+            padding-bottom: 3.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+        }
 
-    .resource-form {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
+        .hero-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-main);
+            border-radius: 24px;
+            padding: 1.75rem 1.4rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
 
-    .resource-form input {
-      flex: 1;
-      min-width: 160px;
-    }
+        @media (min-width: 768px) {
+            .hero-card { padding: 2.25rem 2.25rem; }
+        }
 
-    .resource-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
+        .hero-top-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #10b981, #f59e0b);
+        }
 
-    .resource-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--surface-alt);
-      padding: 0.45rem 0.75rem;
-      border-radius: 8px;
-      font-size: 0.85rem;
-    }
+        .hero-header {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.9rem;
+            padding-bottom: 1.85rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
 
-    .resource-item a {
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 600;
-    }
+        /* Glowing English-Only Pill Badge Centered Above Title */
+        .name-pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.55rem 1.75rem;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(139, 92, 246, 0.16), rgba(16, 185, 129, 0.16));
+            border: 1.5px solid rgba(99, 102, 241, 0.65);
+            box-shadow: 0 0 24px rgba(59, 130, 246, 0.25);
+        }
 
-    .resource-item a:hover {
-      text-decoration: underline;
-    }
+        .name-pill-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #10b981);
+            box-shadow: 0 0 10px #3b82f6;
+        }
 
-    footer {
-      text-align: center;
-      margin-top: 3rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 0.85rem;
-    }
+        .name-pill-text {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            color: var(--text-primary);
+            direction: ltr;
+        }
 
-    footer a {
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 600;
-    }
+        @media (min-width: 768px) {
+            .name-pill-text { font-size: 1.45rem; }
+        }
 
-    @media (max-width: 640px) {
-      .header-inner {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-  </style>
+        .hero-h1 {
+            font-size: 1.95rem;
+            font-weight: 900;
+            line-height: 1.25;
+            color: var(--text-primary);
+            max-width: 960px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+
+        @media (min-width: 768px) {
+            .hero-h1 { font-size: 2.65rem; }
+        }
+
+        .hero-h1 .main-role-title {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            letter-spacing: -0.4px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-tag-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.38rem 1rem;
+            border-radius: 999px;
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border-main);
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+
+        .hero-desc {
+            max-width: 860px;
+            font-size: 0.98rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* ==================== LIVE DASHBOARD WIDGETS ==================== */
+        .dashboard-top-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+            margin-top: 1.75rem;
+        }
+
+        @media (min-width: 900px) {
+            .dashboard-top-grid {
+                grid-template-columns: 1.15fr 1.35fr 1fr;
+            }
+        }
+
+        .dash-panel {
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.85rem;
+        }
+
+        .gauge-row {
+            display: flex;
+            align-items: center;
+            gap: 1.1rem;
+        }
+
+        .gauge-wrap {
+            position: relative;
+            width: 84px;
+            height: 84px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gauge-wrap svg {
+            width: 84px;
+            height: 84px;
+            transform: rotate(-90deg);
+        }
+
+        .gauge-value {
+            position: absolute;
+            font-size: 1.05rem;
+            font-weight: 900;
+            color: var(--text-primary);
+        }
+
+        .panel-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .panel-big-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin: 0.15rem 0;
+        }
+
+        .panel-sub {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .progress-bg {
+            width: 100%;
+            height: 9px;
+            border-radius: 999px;
+            background: var(--bg-hover);
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* 4 Stage Mini Bars */
+        .stage-bars-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .stage-mini-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .stage-mini-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .stage-dot {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            margin-left: 0.4rem;
+        }
+
+        /* 50 SQL Counter Widget */
+        .sql-counter-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .sql-input-group {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .sql-num-input {
+            width: 58px;
+            text-align: center;
+            padding: 0.35rem 0.25rem;
+            border-radius: 9px;
+            border: 1px solid var(--border-main);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+
+        .btn-step {
+            padding: 0.35rem 0.65rem;
+            border-radius: 9px;
+            border: 1px solid var(--border-main);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-weight: 800;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-step:hover {
+            border-color: #3b82f6;
+            color: #3b82f6;
+        }
+
+        .btn-step-primary {
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            color: #ffffff;
+            border-color: transparent;
+        }
+
+        .btn-step-primary:hover {
+            color: #ffffff;
+            filter: brightness(1.1);
+        }
+
+        .celebration-tag {
+            display: inline-block;
+            padding: 0.22rem 0.65rem;
+            border-radius: 8px;
+            background: var(--stage-3-soft);
+            color: #10b981;
+            border: 1px solid var(--stage-3-border);
+            font-size: 0.78rem;
+            font-weight: 800;
+        }
+
+        /* KPI Strip */
+        .kpi-strip {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.85rem;
+            margin-top: 1.15rem;
+        }
+
+        @media (min-width: 768px) {
+            .kpi-strip { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        .kpi-card {
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 0.9rem 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .kpi-num {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--text-primary);
+        }
+
+        .kpi-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        /* ==================== TABS & TOOLBAR ==================== */
+        .tabs-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            background: var(--bg-card);
+            padding: 0.55rem;
+            border-radius: 18px;
+            border: 1px solid var(--border-main);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 190px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.78rem 1rem;
+            border-radius: 13px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            background: var(--bg-card-alt);
+            color: var(--text-primary);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .toolbar-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-main);
+            border-radius: 18px;
+            padding: 1.1rem 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.85rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .search-field-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .search-field-wrap svg {
+            position: absolute;
+            right: 0.85rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .input-control {
+            width: 100%;
+            padding: 0.62rem 0.9rem;
+            border-radius: 11px;
+            border: 1px solid var(--border-main);
+            background: var(--bg-card-alt);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.88rem;
+            transition: border-color 0.2s ease;
+        }
+
+        .search-input {
+            padding-right: 2.5rem;
+        }
+
+        .input-control:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+
+        .filter-pill {
+            padding: 0.45rem 0.85rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-main);
+            background: var(--bg-card-alt);
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .filter-pill:hover {
+            border-color: #3b82f6;
+            color: var(--text-primary);
+        }
+
+        .filter-pill.active {
+            background: #3b82f6;
+            color: #ffffff;
+            border-color: #3b82f6;
+        }
+
+        /* ==================== STAGE CARDS WITH DISTINCT COLORS ==================== */
+        .stages-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2.35rem;
+            margin-top: 1.5rem;
+        }
+
+        .stage-block {
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+        }
+
+        .stage-header-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-main);
+            border-radius: 22px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+        }
+
+        .stage-header-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 6px;
+        }
+
+        /* Stage 1: Electric Blue / Indigo */
+        .stage-theme-1 .stage-header-card::before { background: linear-gradient(180deg, #3b82f6, #6366f1); }
+        .stage-theme-1 .stage-num-box { background: linear-gradient(135deg, #3b82f6, #6366f1); box-shadow: 0 6px 18px rgba(59, 130, 246, 0.35); }
+        .stage-theme-1 .stage-duration-badge { background: var(--stage-1-soft); color: #3b82f6; border-color: var(--stage-1-border); }
+        .stage-theme-1 .stage-fill { background: linear-gradient(90deg, #3b82f6, #6366f1); }
+        .stage-theme-1 .tool-badge { border-color: var(--stage-1-border); color: #60a5fa; }
+        html:not(.dark) .stage-theme-1 .tool-badge { color: #2563eb; }
+
+        /* Stage 2: Royal Purple / Violet */
+        .stage-theme-2 .stage-header-card::before { background: linear-gradient(180deg, #8b5cf6, #a855f7); }
+        .stage-theme-2 .stage-num-box { background: linear-gradient(135deg, #8b5cf6, #a855f7); box-shadow: 0 6px 18px rgba(139, 92, 246, 0.35); }
+        .stage-theme-2 .stage-duration-badge { background: var(--stage-2-soft); color: #8b5cf6; border-color: var(--stage-2-border); }
+        .stage-theme-2 .stage-fill { background: linear-gradient(90deg, #8b5cf6, #a855f7); }
+        .stage-theme-2 .tool-badge { border-color: var(--stage-2-border); color: #c084fc; }
+        html:not(.dark) .stage-theme-2 .tool-badge { color: #7c3aed; }
+
+        /* Stage 3: Emerald / Teal */
+        .stage-theme-3 .stage-header-card::before { background: linear-gradient(180deg, #10b981, #14b8a6); }
+        .stage-theme-3 .stage-num-box { background: linear-gradient(135deg, #10b981, #14b8a6); box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35); }
+        .stage-theme-3 .stage-duration-badge { background: var(--stage-3-soft); color: #10b981; border-color: var(--stage-3-border); }
+        .stage-theme-3 .stage-fill { background: linear-gradient(90deg, #10b981, #14b8a6); }
+        .stage-theme-3 .tool-badge { border-color: var(--stage-3-border); color: #34d399; }
+        html:not(.dark) .stage-theme-3 .tool-badge { color: #059669; }
+
+        /* Stage 4: Warm Amber / Orange */
+        .stage-theme-4 .stage-header-card::before { background: linear-gradient(180deg, #f59e0b, #f97316); }
+        .stage-theme-4 .stage-num-box { background: linear-gradient(135deg, #f59e0b, #f97316); box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35); }
+        .stage-theme-4 .stage-duration-badge { background: var(--stage-4-soft); color: #f59e0b; border-color: var(--stage-4-border); }
+        .stage-theme-4 .stage-fill { background: linear-gradient(90deg, #f59e0b, #f97316); }
+        .stage-theme-4 .tool-badge { border-color: var(--stage-4-border); color: #fbbf24; }
+        html:not(.dark) .stage-theme-4 .tool-badge { color: #d97706; }
+
+        .stage-top-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .stage-title-wrap {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .stage-num-box {
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            color: #ffffff;
+            font-size: 1.25rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .stage-duration-badge {
+            display: inline-block;
+            padding: 0.22rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            border: 1px solid transparent;
+            margin-bottom: 0.35rem;
+        }
+
+        .stage-title {
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: var(--text-primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .stage-desc {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+        }
+
+        .stage-progress-box {
+            min-width: 195px;
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 0.85rem 1rem;
+        }
+
+        /* Deliverable Checkable Card */
+        .deliverable-card {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.85rem 1.05rem;
+            border-radius: 14px;
+            background: var(--bg-card-alt);
+            border: 1.5px dashed var(--border-main);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .deliverable-card:hover {
+            background: var(--bg-hover);
+        }
+
+        .deliverable-card.completed {
+            background: var(--stage-3-soft);
+            border-style: solid;
+            border-color: var(--stage-3-border);
+        }
+
+        .deliverable-label {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--text-muted);
+        }
+
+        .deliverable-card.completed .deliverable-label {
+            color: #10b981;
+        }
+
+        .deliverable-value {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .tools-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.45rem;
+            padding-top: 0.85rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .tool-badge {
+            padding: 0.25rem 0.7rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border-main);
+        }
+
+        /* ==================== SKILL MODULE CARDS ==================== */
+        .modules-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        @media (min-width: 992px) {
+            .modules-stack { padding-right: 1.35rem; }
+        }
+
+        .module-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-main);
+            border-radius: 18px;
+            padding: 1.3rem 1.45rem;
+            box-shadow: var(--shadow-sm);
+            transition: border-color 0.2s ease, transform 0.18s ease;
+        }
+
+        .module-card.is-done {
+            border-color: rgba(16, 185, 129, 0.55);
+        }
+
+        .module-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0.9rem;
+        }
+
+        .module-info {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.85rem;
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .chk-box {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 7px;
+            border: 2px solid var(--text-muted);
+            background: transparent;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 3px;
+            transition: all 0.16s ease;
+        }
+
+        .chk-box:hover {
+            border-color: #3b82f6;
+        }
+
+        .chk-box:checked {
+            background: linear-gradient(135deg, #10b981, #3b82f6);
+            border-color: transparent;
+        }
+
+        .chk-box:checked::after {
+            content: '';
+            width: 5px;
+            height: 10px;
+            border: solid #ffffff;
+            border-width: 0 2.5px 2.5px 0;
+            transform: rotate(45deg);
+            margin-bottom: 2px;
+        }
+
+        .module-heading-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.55rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .module-name {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .module-card.is-done .module-name {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .badge-pill {
+            padding: 0.18rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 800;
+        }
+
+        .badge-none { background: var(--bg-card-alt); color: var(--text-muted); border: 1px solid var(--border-subtle); }
+        .badge-prog { background: var(--stage-4-soft); color: #f59e0b; border: 1px solid var(--stage-4-border); }
+        .badge-done { background: var(--stage-3-soft); color: #10b981; border: 1px solid var(--stage-3-border); }
+
+        .module-summary {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .module-details {
+            margin-top: 1.2rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        /* Mastery Level Selector */
+        .mastery-strip {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.65rem;
+            padding: 0.75rem 1rem;
+            border-radius: 13px;
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .mastery-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .mastery-choice {
+            padding: 0.34rem 0.78rem;
+            border-radius: 9px;
+            border: 1px solid var(--border-main);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .mastery-choice.active {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: #ffffff;
+            border-color: transparent;
+        }
+
+        /* Subtasks Checklist */
+        .subtasks-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.55rem;
+        }
+
+        @media (min-width: 768px) {
+            .subtasks-list { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .subtask-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            padding: 0.68rem 0.88rem;
+            border-radius: 11px;
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border-subtle);
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .subtask-row:hover {
+            background: var(--bg-hover);
+        }
+
+        .subtask-label {
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            line-height: 1.55;
+        }
+
+        .subtask-label.checked {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        /* Notes & Links Area */
+        .learning-box {
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border-subtle);
+            border-radius: 15px;
+            padding: 1.05rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .learning-box-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .learning-title {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: #60a5fa;
+        }
+
+        html:not(.dark) .learning-title {
+            color: #2563eb;
+        }
+
+        .saved-indicator {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: #10b981;
+        }
+
+        .learning-textarea {
+            width: 100%;
+            min-height: 86px;
+            padding: 0.8rem;
+            border-radius: 11px;
+            border: 1px solid var(--border-main);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.88rem;
+            line-height: 1.65;
+            resize: vertical;
+        }
+
+        .learning-textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        .links-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            padding-top: 0.65rem;
+            border-top: 1px dashed var(--border-main);
+        }
+
+        .link-form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .link-form-row input {
+            flex: 1;
+            min-width: 170px;
+        }
+
+        .saved-links-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .saved-link-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.35rem 0.8rem;
+            border-radius: 999px;
+            background: var(--stage-1-soft);
+            border: 1px solid var(--stage-1-border);
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .saved-link-tag a {
+            color: #60a5fa;
+            text-decoration: none;
+        }
+
+        html:not(.dark) .saved-link-tag a {
+            color: #2563eb;
+        }
+
+        .saved-link-tag a:hover {
+            text-decoration: underline;
+        }
+
+        .del-link-btn {
+            background: none;
+            border: none;
+            color: #ef4444;
+            font-weight: 900;
+            cursor: pointer;
+            font-size: 0.95rem;
+            line-height: 1;
+        }
+
+        /* ==================== SUMMARY TABLE ==================== */
+        .section-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-main);
+            border-radius: 22px;
+            padding: 1.6rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+            border-radius: 15px;
+            border: 1px solid var(--border-main);
+            margin-top: 1.25rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background: var(--bg-card-alt);
+            color: var(--text-primary);
+            font-weight: 800;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-main);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            vertical-align: middle;
+        }
+
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: var(--bg-card-alt); }
+
+        /* ==================== LEARNING LOG & MODAL ==================== */
+        .log-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .log-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+        }
+
+        .status-toast {
+            margin-top: 1rem;
+            padding: 0.78rem 1rem;
+            border-radius: 12px;
+            background: var(--stage-3-soft);
+            border: 1px solid var(--stage-3-border);
+            color: #10b981;
+            font-weight: 800;
+            font-size: 0.88rem;
+            text-align: center;
+        }
+
+        .log-card {
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 1.15rem;
+            margin-top: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .log-note-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 0.8rem;
+            font-size: 0.88rem;
+            color: var(--text-primary);
+            white-space: pre-line;
+        }
+
+        /* Confirmation Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.75);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 100;
+        }
+
+        .modal-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-main);
+            border-radius: 20px;
+            max-width: 440px;
+            width: 100%;
+            padding: 1.65rem;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+        }
+
+        /* ==================== INTERACTIVE CAREER POLL ==================== */
+        .poll-section {
+            margin-top: 2rem;
+            padding-bottom: 3rem;
+        }
+
+        .poll-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-main);
+            border-radius: 24px;
+            padding: 1.85rem 1.45rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (min-width: 768px) {
+            .poll-card { padding: 2.25rem 2.25rem; }
+        }
+
+        .poll-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #10b981, #f59e0b);
+        }
+
+        .poll-header {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 1.65rem;
+        }
+
+        .poll-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.32rem 0.95rem;
+            border-radius: 999px;
+            background: var(--stage-2-soft);
+            border: 1px solid var(--stage-2-border);
+            color: #a855f7;
+            font-size: 0.8rem;
+            font-weight: 800;
+            margin-bottom: 0.65rem;
+        }
+
+        html:not(.dark) .poll-badge {
+            color: #7c3aed;
+        }
+
+        .poll-title {
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: var(--text-primary);
+            margin-bottom: 0.35rem;
+        }
+
+        @media (min-width: 768px) {
+            .poll-title { font-size: 1.55rem; }
+        }
+
+        .poll-subtitle {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+        }
+
+        .poll-options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .poll-options-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .poll-options-grid .poll-option-card:last-child:nth-child(odd) {
+                grid-column: span 2;
+            }
+        }
+
+        .poll-option-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.85rem;
+            padding: 1rem 1.15rem;
+            border-radius: 16px;
+            background: var(--bg-card-alt);
+            border: 1.5px solid var(--border-main);
+            cursor: pointer;
+            text-align: right;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+
+        .poll-option-card:hover {
+            background: var(--bg-hover);
+            border-color: #6366f1;
+            transform: translateY(-1px);
+        }
+
+        .poll-option-card.selected {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(139, 92, 246, 0.16));
+            border-color: #6366f1;
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.22);
+        }
+
+        .poll-option-main {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .poll-option-title {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .poll-option-desc {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        .poll-check-circle {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: transparent;
+            transition: all 0.2s ease;
+        }
+
+        .poll-option-card.selected .poll-check-circle {
+            background: linear-gradient(135deg, #3b82f6, #10b981);
+            border-color: transparent;
+            color: #ffffff;
+        }
+
+        .poll-highlights-box {
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 1.15rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .poll-highlights-title {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .poll-chips-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .poll-chip {
+            padding: 0.45rem 0.9rem;
+            border-radius: 999px;
+            border: 1px solid var(--border-main);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .poll-chip:hover {
+            border-color: #10b981;
+            color: var(--text-primary);
+        }
+
+        .poll-chip.active {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
+        }
+
+        .poll-submit-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.85rem;
+            margin-top: 1.1rem;
+        }
+
+        .poll-result-card {
+            background: var(--bg-card-alt);
+            border: 1.5px solid var(--stage-3-border);
+            border-radius: 18px;
+            padding: 1.45rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+        }
+
+        .poll-result-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.85rem;
+        }
+
+        .poll-score-pill {
+            padding: 0.35rem 0.95rem;
+            border-radius: 999px;
+            background: var(--stage-3-soft);
+            border: 1px solid var(--stage-3-border);
+            color: #10b981;
+            font-weight: 900;
+            font-size: 0.9rem;
+        }
+
+        .poll-encourage-box {
+            background: var(--bg-card);
+            border-right: 4px solid #3b82f6;
+            border-radius: 12px;
+            padding: 0.95rem 1.1rem;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            line-height: 1.7;
+        }
+    </style>
 </head>
 <body>
 
-  <header>
-    <div class="container header-inner">
-      <div class="brand">
-        <h1>🗺️ خارطة طريق مهندس البيانات التفاعلية</h1>
-        <p>من خلفية نظم معلومات الأعمال (BIS) إلى Senior Data Engineer · حفظ تلقائي محلي 100%</p>
-      </div>
-      <div class="actions">
-        <button id="themeToggle" title="تبديل المظهر">🌙 الوضع الليلي</button>
-        <button id="exportMdBtn" class="btn-primary">📝 تصدير تقرير (.md)</button>
-        <button id="exportJsonBtn">💾 نسخ احتياطي (.json)</button>
-        <button id="importJsonBtn">📂 استيراد</button>
-        <input type="file" id="importFileInput" accept=".json" style="display:none" />
-        <button id="resetBtn" class="btn-danger" title="إعادة ضبط التقدم">↺</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-    <!-- Dashboard -->
-    <section class="dashboard">
-      <div class="kpi-card">
-        <div class="kpi-label">نسبة الجاهزية الكلية</div>
-        <div class="kpi-value" id="overallPercent">0%</div>
-        <div class="progress-track">
-          <div class="progress-fill" id="overallBar"></div>
-        </div>
-      </div>
-
-      <div class="kpi-card">
-        <div class="kpi-label">المهام المنجزة</div>
-        <div class="kpi-value" id="tasksCounter">0 / 43</div>
-        <div class="kpi-label">موزعة على 4 مراحل رئيسية</div>
-      </div>
-
-      <div class="kpi-card">
-        <div class="kpi-label">الوحدات المكتملة</div>
-        <div class="kpi-value" id="modulesCounter">0 / 11</div>
-        <div class="kpi-label">خطة 6 إلى 8 أشهر</div>
-      </div>
-
-      <div class="kpi-card">
-        <div class="kpi-label">تحدي 50 مسألة SQL متقدمة</div>
-        <div class="kpi-value" id="sqlCounter">0 / 50</div>
-        <div class="sql-controls">
-          <div class="sql-btns">
-            <button id="sqlMinus" aria-label="إنقاص">−</button>
-            <button id="sqlPlus" aria-label="زيادة">+</button>
-          </div>
-          <span id="sqlBadge"></span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Phase Filter Tabs -->
-    <nav class="tabs" id="phaseTabs">
-      <button class="tab-btn active" data-phase="all">الكل (4 مراحل)</button>
-      <button class="tab-btn" data-phase="1">01. الأساس التقني</button>
-      <button class="tab-btn" data-phase="2">02. مستودعات البيانات</button>
-      <button class="tab-btn" data-phase="3">03. الأتمتة والسحابة</button>
-      <button class="tab-btn" data-phase="4">04. البيانات الضخمة والمشاريع</button>
-    </nav>
-
-    <!-- Roadmap Content -->
-    <div id="roadmapContainer"></div>
-
-    <footer>
-      بُني بواسطة <a href="https://github.com/ahmedsalama13" target="_blank" rel="noopener noreferrer">Ahmed Salama (@ahmedsalama13)</a> · جميع البيانات تُحفظ محلياً في متصفحك عبر LocalStorage
-    </footer>
-  </main>
-
-  <script>
-    const ROADMAP_DATA = [
-      {
-        id: 1,
-        title: "المرحلة 01: الأساس التقني المتين (Technical Foundation)",
-        duration: "المدة المقترحة: شهران",
-        deliverable: "المخرج العملي: سكربت سحب وتنظيف بيانات آلي + حل 50 مسألة SQL متقدمة",
-        modules: [
-          {
-            id: "m1",
-            title: "قواعد البيانات المتقدمة وكتابة الاستعلامات الاحترافية",
-            en: "PostgreSQL · Window Functions · CTEs · Indexing · ACID",
-            tasks: [
-              { id: "t1_1", text: "إتقان استعلامات الربط المعقدة والتجميع (Joins, Subqueries, Aggregations)" },
-              { id: "t1_2", text: "تطبيق دوال النوافذ (Window Functions: ROW_NUMBER, RANK, LAG, LEAD)" },
-              { id: "t1_3", text: "كتابة التعبيرات الجدولية (CTEs) وتحليل خطط التنفيذ والفهارس (EXPLAIN ANALYZE & Indexing)" },
-              { id: "t1_4", text: "فهم خصائص المعاملات (ACID) وتصميم الجداول العلائقية وتطبيعها (Normalization)" }
-            ]
-          },
-          {
-            id: "m2",
-            title: "بايثون لهندسة ومعالجة البيانات",
-            en: "Python · Pandas · REST APIs · Parquet · venv",
-            tasks: [
-              { id: "t2_1", text: "إعداد بيئات العمل المعزولة (venv / Conda) وتنظيم هيكل المشاريع البرمجية" },
-              { id: "t2_2", text: "تنظيف وتحويل البيانات الضخمة نسبياً باستخدام مكتبة Pandas بكفاءة" },
-              { id: "t2_3", text: "سحب البيانات من واجهات البرمجة الخارجية (REST APIs) والتعامل مع صيغ JSON" },
-              { id: "t2_4", text: "حفظ البيانات بصيغ عمودية مثل Parquet وإضافة تتبع الأخطاء (Logging & Exception Handling)" }
-            ]
-          },
-          {
-            id: "m3",
-            title: "بيئة لينكس وإدارة الإصدارات البرمجية",
-            en: "Linux / Bash · Cron · Git & GitHub",
-            tasks: [
-              { id: "t3_1", text: "إتقان أوامر الطرفية الأساسية وإدارة الملفات والصلاحيات في نظام Linux" },
-              { id: "t3_2", text: "كتابة سكربتات أتمتة بسيطة (Bash Scripting) وجدولتها عبر Cron Jobs" },
-              { id: "t3_3", text: "إدارة الأكواد عبر Git و GitHub (Commits, Branches, Pull Requests)" },
-              { id: "t3_4", text: "تسليم مشروع المرحلة: بناء سكربت Ingestion & Cleaning متكامل ورفعه على GitHub" }
-            ]
-          }
-        ]
-      },
-      {
-        id: 2,
-        title: "المرحلة 02: مستودعات البيانات ونمذجتها (Data Warehousing & Modeling)",
-        duration: "المدة المقترحة: شهر ونصف",
-        deliverable: "المخرج العملي: تصميم Star Schema متكامل + نماذج تحويل dbt جاهزة للإنتاج",
-        modules: [
-          {
-            id: "m4",
-            title: "نمذجة الأبعاد وهندسة مستودعات البيانات",
-            en: "OLTP vs OLAP · Star & Snowflake Schemas · SCD",
-            tasks: [
-              { id: "t4_1", text: "استيعاب الفروق المعمارية بين قواعد البيانات التشغيلية (OLTP) والتحليلية (OLAP)" },
-              { id: "t4_2", text: "تصميم مخططات النجمة وندفة الثلج (Star & Snowflake Schemas) لخدمة مؤشرات الأعمال" },
-              { id: "t4_3", text: "التمييز العملي بين جداول الحقائق (Fact Tables) وجداول الأبعاد (Dimension Tables)" },
-              { id: "t4_4", text: "تطبيق استراتيجيات الأبعاد المتغيرة ببطء (Slowly Changing Dimensions - SCD Type 1 & 2)" }
-            ]
-          },
-          {
-            id: "m5",
-            title: "مستودعات البيانات السحابية الحديثة",
-            en: "BigQuery · Snowflake · Partitioning & Clustering",
-            tasks: [
-              { id: "t5_1", text: "إعداد وتشغيل بيئة عمل سحابية على Google BigQuery أو Snowflake" },
-              { id: "t5_2", text: "فهم آلية التخزين العمودي وفصل موارد التخزين عن الحوسبة (Storage vs Compute)" },
-              { id: "t5_3", text: "تحسين سرعة الاستعلام وتقليل التكلفة عبر التقسيم (Partitioning) والتجميع (Clustering)" }
-            ]
-          },
-          {
-            id: "m6",
-            title: "هندسة التحويلات الحديثة باستخدام dbt",
-            en: "dbt Core · Staging/Marts · Data Quality Tests · Lineage",
-            tasks: [
-              { id: "t6_1", text: "هيكلة طبقات التحويل (Staging, Intermediate, Marts) داخل مشروع dbt" },
-              { id: "t6_2", text: "كتابة اختبارات جودة البيانات التلقائية (Unique, Not Null, Accepted Values, Custom)" },
-              { id: "t6_3", text: "توليد التوثيق التفاعلي واستعراض خريطة تدفق البيانات (Data Lineage Graph)" },
-              { id: "t6_4", text: "تسليم مشروع المرحلة: تصميم Star Schema كامل وتحويله عبر نماذج dbt موثقة" }
-            ]
-          }
-        ]
-      },
-      {
-        id: 3,
-        title: "المرحلة 03: الأتمتة والحوسبة السحابية (Orchestration & Cloud)",
-        duration: "المدة المقترحة: شهران",
-        deliverable: "المخرج العملي: مسار ETL/ELT سحابي مجدول بالكامل عبر Apache Airflow و AWS S3",
-        modules: [
-          {
-            id: "m7",
-            title: "تغليف التطبيقات والخدمات بالحاويات",
-            en: "Docker · Dockerfile · Docker Compose · Volumes",
-            tasks: [
-              { id: "t7_1", text: "فهم مفاهيم الصور والحاويات (Images & Containers) وكتابة ملفات Dockerfile مخصصة" },
-              { id: "t7_2", text: "تشغيل وربط عدة خدمات معاً (قواعد بيانات + أدوات معالجة) عبر Docker Compose" },
-              { id: "t7_3", text: "إدارة الشبكات ووحدات التخزين الدائمة (Volumes & Networks) لحفظ البيانات" }
-            ]
-          },
-          {
-            id: "m8",
-            title: "جدولة وأتمتة مسارات البيانات",
-            en: "Apache Airflow · DAGs · Operators · Retries",
-            tasks: [
-              { id: "t8_1", text: "تشغيل Apache Airflow محلياً وفهم معماريته (Scheduler, Webserver, Executor)" },
-              { id: "t8_2", text: "بناء مسارات العمل البرمجية (DAGs) وتحديد التبعيات بين المهام (Task Dependencies)" },
-              { id: "t8_3", text: "استخدام المشغلات (Python/Bash/SQL Operators) وإدارة الاتصالات الآمنة (Connections)" },
-              { id: "t8_4", text: "ضبط سياسات إعادة المحاولة التلقائية (Retries) والتنبيهات عند فشل المهام" }
-            ]
-          },
-          {
-            id: "m9",
-            title: "البنية التحتية السحابية لهندسة البيانات",
-            en: "AWS IAM · Amazon S3 · EC2 · Amazon RDS",
-            tasks: [
-              { id: "t9_1", text: "إدارة الصلاحيات والأمان عبر AWS IAM (Users, Roles, Least Privilege Policies)" },
-              { id: "t9_2", text: "بناء بحيرات البيانات على Amazon S3 وتنظيم طبقاتها (Raw, Processed, Curated)" },
-              { id: "t9_3", text: "تشغيل الخوادم السحابية وقواعد البيانات المدارة (EC2 & Amazon RDS)" },
-              { id: "t9_4", text: "تسليم مشروع المرحلة: مسار ETL/ELT سحابي مجدول يرفع ويعالج البيانات على AWS S3" }
-            ]
-          }
-        ]
-      },
-      {
-        id: 4,
-        title: "المرحلة 04: البيانات الضخمة وبناء معرض الأعمال (Big Data & Portfolio)",
-        duration: "المدة المقترحة: شهر ونصف",
-        deliverable: "المخرج العملي: مشروعان متكاملان (End-to-End Capstones) على GitHub مع رسوم معمارية",
-        modules: [
-          {
-            id: "m10",
-            title: "معالجة البيانات الضخمة الموزعة ومعمارية Lakehouse",
-            en: "PySpark · Spark SQL · Parquet · Delta Lake",
-            tasks: [
-              { id: "t10_1", text: "فهم معمارية الحوسبة الموزعة في Apache Spark (Driver, Executors, Lazy Evaluation)" },
-              { id: "t10_2", text: "معالجة مجموعات البيانات الضخمة باستخدام PySpark DataFrames و Spark SQL" },
-              { id: "t10_3", text: "تحسين الأداء وتجنب اختناقات الشبكة (Partitioning, Broadcast Joins, Caching)" },
-              { id: "t10_4", text: "العمل مع صيغ التخزين العمودية (Parquet) ومعمارية Lakehouse (Delta Lake)" }
-            ]
-          },
-          {
-            id: "m11",
-            title: "المشاريع النهائية والاستعداد لسوق العمل",
-            en: "End-to-End Capstones · System Design · Interviews",
-            tasks: [
-              { id: "t11_1", text: "بناء المشروع النهائي الأول: مسار بيانات دفعي متكامل (Batch Pipeline) موثق على GitHub" },
-              { id: "t11_2", text: "بناء المشروع النهائي الثاني: معالجة بيانات ضخمة بـ PySpark مع مخطط معماري (Architecture Diagram)" },
-              { id: "t11_3", text: "دراسة تصميم أنظمة البيانات (Data System Design) والمفاضلة بين الأدوات حسب حجم البيانات" },
-              { id: "t11_4", text: "تحديث السيرة الذاتية وبروفايل LinkedIn و GitHub لإبراز ميزة خلفية BIS مع المهارات الهندسية" },
-              { id: "t11_5", text: "إجراء مقابلات تقنية تجريبية في SQL و Python ونمذجة المستودعات" }
-            ]
-          }
-        ]
-      }
-    ];
-
-    const STORAGE_KEY = "ahmed_de_roadmap_state_v1";
-
-    let state = {
-      theme: "light",
-      completedTasks: {},
-      sqlSolved: 0,
-      notes: {},
-      mastery: {},
-      resources: {},
-      activePhase: "all"
-    };
-
-    function loadState() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          state = { ...state, ...parsed };
-        }
-      } catch (e) {
-        console.error("Failed to load state:", e);
-      }
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.error("Failed to save state:", e);
-      }
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function applyTheme() {
-      document.documentElement.setAttribute("data-theme", state.theme);
-      document.getElementById("themeToggle").textContent =
-        state.theme === "dark" ? "☀️ الوضع النهاري" : "🌙 الوضع الليلي";
-    }
-
-    function updateDashboard() {
-      let totalTasks = 0;
-      let doneTasks = 0;
-      let totalModules = 0;
-      let doneModules = 0;
-
-      ROADMAP_DATA.forEach(phase => {
-        phase.modules.forEach(mod => {
-          totalModules++;
-          let modDone = 0;
-          mod.tasks.forEach(t => {
-            totalTasks++;
-            if (state.completedTasks[t.id]) {
-              doneTasks++;
-              modDone++;
-            }
-          });
-          if (modDone === mod.tasks.length && mod.tasks.length > 0) {
-            doneModules++;
-          }
-        });
-      });
-
-      const pct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
-      document.getElementById("overallPercent").textContent = `${pct}%`;
-      document.getElementById("overallBar").style.width = `${pct}%`;
-      document.getElementById("tasksCounter").textContent = `${doneTasks} / ${totalTasks}`;
-      document.getElementById("modulesCounter").textContent = `${doneModules} / ${totalModules}`;
-
-      document.getElementById("sqlCounter").textContent = `${state.sqlSolved} / 50`;
-      const sqlBadge = document.getElementById("sqlBadge");
-      sqlBadge.innerHTML = state.sqlSolved >= 50
-        ? `<span class="badge-complete">🏆 مكتمل</span>`
-        : "";
-    }
-
-    function renderRoadmap() {
-      const container = document.getElementById("roadmapContainer");
-      container.innerHTML = "";
-
-      const phasesToRender = state.activePhase === "all"
-        ? ROADMAP_DATA
-        : ROADMAP_DATA.filter(p => String(p.id) === String(state.activePhase));
-
-      phasesToRender.forEach(phase => {
-        const section = document.createElement("section");
-        section.className = "phase-section";
-
-        section.innerHTML = `
-          <div class="phase-header">
-            <div>
-              <h2 class="phase-title">${escapeHtml(phase.title)}</h2>
-              <small style="color:var(--text-muted)">${escapeHtml(phase.deliverable)}</small>
-            </div>
-            <span class="phase-meta">${escapeHtml(phase.duration)}</span>
-          </div>
-          <div class="modules-grid" id="phase-grid-${phase.id}"></div>
-        `;
-
-        container.appendChild(section);
-        const grid = section.querySelector(`#phase-grid-${phase.id}`);
-
-        phase.modules.forEach(mod => {
-          const modDoneCount = mod.tasks.filter(t => state.completedTasks[t.id]).length;
-          const isModComplete = modDoneCount === mod.tasks.length;
-          const noteVal = state.notes[mod.id] || "";
-          const masteryVal = state.mastery[mod.id] || "learning";
-          const resList = state.resources[mod.id] || [];
-
-          const card = document.createElement("article");
-          card.className = `module-card ${isModComplete ? "completed" : ""}`;
-
-          const tasksHtml = mod.tasks.map(task => {
-            const checked = !!state.completedTasks[task.id];
-            return `
-              <li class="task-item ${checked ? "done" : ""}" data-task-id="${task.id}">
-                <input type="checkbox" ${checked ? "checked" : ""} />
-                <span>${escapeHtml(task.text)}</span>
-              </li>
-            `;
-          }).join("");
-
-          const resourcesHtml = resList.map((r, idx) => `
-            <li class="resource-item">
-              <a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">🔗 ${escapeHtml(r.title)}</a>
-              <button type="button" class="btn-danger del-res-btn" data-mod="${mod.id}" data-idx="${idx}" style="padding:0.2rem 0.5rem;font-size:0.75rem;">حذف</button>
-            </li>
-          `).join("");
-
-          card.innerHTML = `
-            <div class="module-top">
-              <div>
-                <h3 class="module-title">${escapeHtml(mod.title)}</h3>
-                <span class="module-en">${escapeHtml(mod.en)}</span>
-              </div>
-              <div class="module-status">
-                <span>${modDoneCount} / ${mod.tasks.length}</span>
-                ${isModComplete ? '<span class="badge-complete">✓ مكتمل</span>' : ""}
-              </div>
+    <!-- TOP BAR -->
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <div class="brand-area">
+                <div class="brand-icon" aria-hidden="true">
+                    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                        <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                        <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                    </svg>
+                </div>
+                <div class="brand-text-stack">
+                    <div class="brand-name">خارطة طريق مهندس البيانات</div>
+                    <div class="brand-sub-track" dir="ltr">
+                        <span class="track-from">BIS</span>
+                        <span class="track-arrow" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </span>
+                        <span class="track-to">Senior Data Engineer</span>
+                    </div>
+                </div>
             </div>
 
-            <ul class="task-list">${tasksHtml}</ul>
+            <div class="topbar-controls">
+                <div class="autosave-pill">
+                    <span class="autosave-dot"></span>
+                    <span id="saveIndicatorText">تم الحفظ تلقائياً</span>
+                </div>
 
-            <button type="button" class="journal-toggle" data-toggle-journal="${mod.id}">
-              <span>📝 دفتر الملاحظات والروابط (${resList.length} روابط${noteVal.trim() ? " · توجد ملاحظات" : ""})</span>
-              <span>▼</span>
+                <button type="button" class="btn btn-primary" onclick="switchTab('journal')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>تصدير التقرير</span>
+                </button>
+
+                <button type="button" id="themeToggle" class="btn btn-secondary btn-icon theme-toggle-btn" onclick="toggleTheme()" title="تبديل الوضع الليلي / النهاري" aria-label="تبديل الوضع الليلي والنهاري">
+                    <svg id="sunIcon" class="sun-glow-svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4.5" fill="rgba(253, 224, 71, 0.45)"></circle>
+                        <line x1="12" y1="1.5" x2="12" y2="3.8"></line>
+                        <line x1="12" y1="20.2" x2="12" y2="22.5"></line>
+                        <line x1="4.57" y1="4.57" x2="6.2" y2="6.2"></line>
+                        <line x1="17.8" y1="17.8" x2="19.43" y2="19.43"></line>
+                        <line x1="1.5" y1="12" x2="3.8" y2="12"></line>
+                        <line x1="20.2" y1="12" x2="22.5" y2="12"></line>
+                        <line x1="4.57" y1="19.43" x2="6.2" y2="17.8"></line>
+                        <line x1="17.8" y1="6.2" x2="19.43" y2="4.57"></line>
+                    </svg>
+                    <svg id="moonIcon" class="moon-glow-svg hidden" width="19" height="19" viewBox="0 0 24 24" fill="rgba(99, 102, 241, 0.2)" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="container main-content">
+
+        <!-- HERO & LIVE DASHBOARD -->
+        <section class="hero-card">
+            <div class="hero-top-glow"></div>
+
+            <div class="hero-header">
+                <!-- Centered English-Only Pill Badge Above Main Title -->
+                <div class="name-pill-badge">
+                    <span class="name-pill-dot"></span>
+                    <span class="name-pill-text">Ahmed Salama</span>
+                </div>
+
+                <h1 class="hero-h1" dir="ltr">
+                    <span class="main-role-title">Data Engineer</span>
+                </h1>
+
+                <div class="hero-tag-pill">
+                    <span>خطة 6 إلى 8 أشهر (2–3 ساعات يومياً)</span>
+                </div>
+
+                <p class="hero-desc">
+                    تمتد هذه الخطة على مدار <strong>6 إلى 8 أشهر</strong> بمعدل مذاكرة وتطبيق عملي يتراوح بين <strong>ساعتين و3 ساعات يومياً</strong>، وهي مصممة لتبني مباشرة على أساسيات قواعد البيانات وتحليل النظم التي درستها في <strong class="ltr">BIS</strong> وتنقلك لمستوى الجاهزية الكاملة لوظيفة <strong class="ltr">Senior Data Engineer</strong>.
+                </p>
+            </div>
+
+            <!-- 3 Primary Dashboard Panels -->
+            <div class="dashboard-top-grid">
+
+                <!-- 1. Circular Readiness Gauge -->
+                <div class="dash-panel">
+                    <div class="gauge-row">
+                        <div class="gauge-wrap">
+                            <svg viewBox="0 0 84 84">
+                                <circle cx="42" cy="42" r="35" fill="none" stroke="var(--bg-hover)" stroke-width="7"></circle>
+                                <circle id="readinessCircle" cx="42" cy="42" r="35" fill="none" stroke="url(#heroGaugeGrad)" stroke-width="7" stroke-linecap="round" stroke-dasharray="219.91" stroke-dashoffset="219.91" style="transition: stroke-dashoffset 0.45s;"></circle>
+                                <defs>
+                                    <linearGradient id="heroGaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#3b82f6"></stop>
+                                        <stop offset="50%" stop-color="#8b5cf6"></stop>
+                                        <stop offset="100%" stop-color="#10b981"></stop>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <span id="readinessPercent" class="gauge-value ltr">0%</span>
+                        </div>
+                        <div>
+                            <div class="panel-label">جاهزية <span class="ltr">Senior Data Engineer</span></div>
+                            <div id="readinessSummaryTitle" class="panel-big-title">جاهز للانطلاق</div>
+                            <div id="readinessSubText" class="panel-sub">0 من 46 إنجازاً مكتمل</div>
+                        </div>
+                    </div>
+                    <div class="progress-bg">
+                        <div id="readinessLinearFill" class="progress-bar-fill" style="width: 0%; background: linear-gradient(90deg, #3b82f6, #8b5cf6, #10b981);"></div>
+                    </div>
+                </div>
+
+                <!-- 2. 4 Color-Coded Stage Progress Bars -->
+                <div class="dash-panel">
+                    <div id="stageMiniBars" class="stage-bars-stack"></div>
+                </div>
+
+                <!-- 3. Interactive 50 SQL Problems & Study Days Widget -->
+                <div class="dash-panel">
+                    <div class="sql-counter-row">
+                        <span class="panel-label">تحدي 50 مسألة <span class="ltr">SQL</span></span>
+                        <span id="sqlRatioLabel" class="panel-big-title ltr" style="font-size: 1rem;">0 / 50</span>
+                    </div>
+                    <div id="sqlStatusBadgeArea"><span class="panel-sub">متبقي 50 مسألة لإتمام تحدي المرحلة الأولى</span></div>
+                    <div class="progress-bg">
+                        <div id="sqlProgressFill" class="progress-bar-fill" style="width: 0%; background: linear-gradient(90deg, #3b82f6, #6366f1);"></div>
+                    </div>
+                    <div class="sql-counter-row">
+                        <div class="sql-input-group">
+                            <button type="button" class="btn-step" onclick="changeSqlCount(-1)" aria-label="إنقاص مسألة">-</button>
+                            <input type="number" id="sqlDirectInput" class="sql-num-input ltr" min="0" max="500" value="0" onchange="setSqlDirect(this.value)" aria-label="عدد مسائل SQL المحلولة">
+                            <button type="button" class="btn-step btn-step-primary" onclick="changeSqlCount(1)" aria-label="إضافة مسألة">+</button>
+                        </div>
+                        <button type="button" class="btn-step btn-step-primary" onclick="changeSqlCount(5)">+5 مسائل</button>
+                    </div>
+                    <div class="sql-counter-row" style="padding-top: 0.55rem; border-top: 1px dashed var(--border-main);">
+                        <span class="panel-label">سجل أيام المذاكرة (2–3 ساعات): <strong id="studyDaysLabel" class="ltr" style="color: var(--text-primary);">0 يوم</strong></span>
+                        <button type="button" class="btn-step btn-step-primary" onclick="addStudyDay()">+1 يوم</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 4 KPI Cards Strip -->
+            <div class="kpi-strip">
+                <div class="kpi-card">
+                    <div>
+                        <div class="kpi-title">المراحل المكتملة</div>
+                        <div id="kpiStages" class="kpi-num ltr">0 / 4</div>
+                    </div>
+                    <span style="width: 10px; height: 34px; border-radius: 6px; background: linear-gradient(180deg, #3b82f6, #6366f1);"></span>
+                </div>
+
+                <div class="kpi-card">
+                    <div>
+                        <div class="kpi-title">المهارات والوحدات المنجزة</div>
+                        <div id="kpiModules" class="kpi-num ltr">0 / 11</div>
+                    </div>
+                    <span style="width: 10px; height: 34px; border-radius: 6px; background: linear-gradient(180deg, #8b5cf6, #a855f7);"></span>
+                </div>
+
+                <div class="kpi-card">
+                    <div>
+                        <div class="kpi-title">المهام التطبيقية المنجزة</div>
+                        <div id="kpiSubtasks" class="kpi-num ltr">0 / 42</div>
+                    </div>
+                    <span style="width: 10px; height: 34px; border-radius: 6px; background: linear-gradient(180deg, #10b981, #14b8a6);"></span>
+                </div>
+
+                <div class="kpi-card">
+                    <div>
+                        <div class="kpi-title">المخرجات العملية</div>
+                        <div id="kpiDeliverables" class="kpi-num ltr">0 / 4</div>
+                    </div>
+                    <span style="width: 10px; height: 34px; border-radius: 6px; background: linear-gradient(180deg, #f59e0b, #f97316);"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- NAVIGATION TABS (3 MAIN VIEWS) -->
+        <nav class="tabs-nav" aria-label="التنقل بين أقسام الخارطة">
+            <button type="button" id="nav-tab-roadmap" class="tab-btn active" onclick="switchTab('roadmap')">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+                <span>الخارطة التفاعلية</span>
             </button>
 
-            <div class="journal-panel" id="journal-${mod.id}">
-              <div class="journal-row">
-                <label style="font-size:0.85rem;font-weight:700;">مستوى الإتقان:</label>
-                <select class="mastery-select" data-mod="${mod.id}">
-                  <option value="learning" ${masteryVal === "learning" ? "selected" : ""}>🟡 قيد التعلم</option>
-                  <option value="practicing" ${masteryVal === "practicing" ? "selected" : ""}>🔵 تطبيق عملي</option>
-                  <option value="mastered" ${masteryVal === "mastered" ? "selected" : ""}>🟢 متقن وجاهز للمقابلات</option>
-                </select>
-              </div>
+            <button type="button" id="nav-tab-table" class="tab-btn" onclick="switchTab('table')">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="3" y1="9" x2="21" y2="9"></line>
+                    <line x1="3" y1="15" x2="21" y2="15"></line>
+                    <line x1="9" y1="9" x2="9" y2="21"></line>
+                </svg>
+                <span>الجدول الزمني الملخص</span>
+            </button>
 
-              <div>
-                <label style="font-size:0.85rem;font-weight:700;display:block;margin-bottom:0.35rem;">ملخصاتك وملاحظاتك التقنية:</label>
-                <textarea class="note-area" data-mod="${mod.id}" placeholder="دوّن أهم المفاهيم، الأوامر، أو الدروس المستفادة في هذه الوحدة...">${escapeHtml(noteVal)}</textarea>
-              </div>
+            <button type="button" id="nav-tab-journal" class="tab-btn" onclick="switchTab('journal')">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+                <span>سجل ما تعلمته والتصدير</span>
+            </button>
+        </nav>
 
-              <div>
-                <label style="font-size:0.85rem;font-weight:700;display:block;margin-bottom:0.35rem;">مشاريع GitHub ومصادر المذاكرة المرتبطة:</label>
-                <div class="resource-form">
-                  <input type="text" placeholder="عنوان الرابط (مثلاً: مشروع dbt)" id="res-title-${mod.id}" />
-                  <input type="url" placeholder="https://github.com/ahmedsalama13/..." id="res-url-${mod.id}" />
-                  <button type="button" class="btn-primary add-res-btn" data-mod="${mod.id}">+ إضافة</button>
+        <!-- ==================== VIEW 1: INTERACTIVE ROADMAP ==================== -->
+        <div id="view-roadmap">
+            <!-- Filter & Search Bar -->
+            <div class="toolbar-box">
+                <div class="search-field-wrap">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="searchBox" class="input-control search-input" oninput="onSearchInput(this.value)" placeholder="ابحث في المهارات، الأدوات (SQL, dbt, Airflow, AWS, PySpark)، أو ملاحظاتك...">
                 </div>
-                <ul class="resource-list" style="margin-top:0.5rem;">${resourcesHtml}</ul>
-              </div>
+
+                <div class="filter-group">
+                    <button type="button" class="filter-pill active" data-filter="all" onclick="setFilter('all')">الكل</button>
+                    <button type="button" class="filter-pill" data-filter="in-progress" onclick="setFilter('in-progress')">قيد التنفيذ</button>
+                    <button type="button" class="filter-pill" data-filter="completed" onclick="setFilter('completed')">مكتمل</button>
+                    <button type="button" class="filter-pill" data-filter="has-notes" onclick="setFilter('has-notes')">تحتوي ملاحظات</button>
+                </div>
+
+                <div style="display: flex; gap: 0.45rem;">
+                    <button type="button" class="btn btn-secondary" style="padding: 0.45rem 0.8rem; font-size: 0.8rem;" onclick="expandAllModules(true)">توسيع الكل</button>
+                    <button type="button" class="btn btn-secondary" style="padding: 0.45rem 0.8rem; font-size: 0.8rem;" onclick="expandAllModules(false)">طي الكل</button>
+                </div>
             </div>
-          `;
 
-          grid.appendChild(card);
+            <!-- 4 Stages Container -->
+            <div id="stagesContainer" class="stages-container"></div>
+
+            <!-- Empty Search State -->
+            <div id="noResultsCard" class="section-card hidden" style="text-align: center; margin-top: 1.5rem;">
+                <h3 style="margin-bottom: 0.4rem;">لا توجد نتائج مطابقة للبحث أو الفلتر المحدد</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">جرّب مسح نص البحث أو العودة لعرض "الكل".</p>
+                <button type="button" class="btn btn-primary" onclick="clearFilters()">عرض جميع المراحل</button>
+            </div>
+        </div>
+
+        <!-- ==================== VIEW 2: SUMMARY TABLE ==================== -->
+        <div id="view-table" class="hidden">
+            <section class="section-card">
+                <h2 style="font-size: 1.35rem; font-weight: 900; margin-bottom: 0.35rem;">
+                    الجدول الزمني الملخص — <span class="ltr" style="color: #3b82f6;">BIS → Senior Data Engineer</span>
+                </h2>
+                <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                    نظرة شاملة على المراحل الأربع، المدة المقترحة، الأدوات الأساسية، المخرج العملي المطلوب، وحالة الإنجاز الحية لكل مرحلة.
+                </p>
+
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>المرحلة</th>
+                                <th>المدة المقترحة</th>
+                                <th>الأدوات والتقنيات الأساسية</th>
+                                <th>المخرج العملي المطلوب</th>
+                                <th>حالة الإنجاز الحية</th>
+                            </tr>
+                        </thead>
+                        <tbody id="summaryTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== VIEW 3: LEARNING LOG & EXPORT ==================== -->
+        <div id="view-journal" class="hidden">
+            <section class="section-card">
+                <div class="log-header">
+                    <div>
+                        <h2 style="font-size: 1.35rem; font-weight: 900;">
+                            سجل ما تعلمته والتصدير — <span class="ltr" style="color: #3b82f6;">Ahmed Salama</span>
+                        </h2>
+                        <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                            يجمع هذا السجل تلقائياً كل ما كتبته في خانة <strong>"ما تعلمته من هذه المهارة"</strong> ومستوى الإتقان وروابط مشاريعك لكل مرحلة.
+                        </p>
+                    </div>
+
+                    <div class="log-actions">
+                        <button type="button" class="btn btn-secondary" onclick="copyMarkdownReport()">نسخ التقرير</button>
+                        <button type="button" class="btn btn-primary" onclick="downloadMarkdownFile()">تحميل ملف Markdown .md</button>
+                        <button type="button" class="btn btn-secondary" onclick="exportJsonFile()">تصدير نسخة احتياطية JSON</button>
+                        <label class="btn btn-secondary" style="cursor: pointer;">
+                            <span>استيراد نسخة</span>
+                            <input type="file" accept=".json" onchange="importJsonFile(event)" class="hidden">
+                        </label>
+                        <button type="button" class="btn btn-danger" onclick="openResetModal()">إعادة ضبط</button>
+                    </div>
+                </div>
+
+                <div id="toastMessage" class="status-toast hidden"></div>
+
+                <div id="journalContainer" style="margin-top: 1.25rem;"></div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- RESET CONFIRMATION MODAL -->
+    <div id="resetModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+        <div class="modal-box">
+            <h3 id="resetModalTitle" style="font-size: 1.2rem; font-weight: 900; margin-bottom: 0.65rem; color: #ef4444;">
+                تأكيد إعادة ضبط التقدم
+            </h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.4rem; line-height: 1.7;">
+                هل أنت متأكد من رغبتك في مسح جميع علامات الإنجاز والملاحظات والروابط المحفوظة والبدء من الصفر؟ يُنصح بتصدير نسخة احتياطية <span class="ltr">JSON</span> أولاً.
+            </p>
+            <div style="display: flex; justify-content: center; gap: 0.75rem;">
+                <button type="button" class="btn btn-secondary" onclick="closeResetModal()">إلغاء</button>
+                <button type="button" class="btn btn-danger" onclick="confirmResetAll()">نعم، إعادة ضبط الكل</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- INTERACTIVE CAREER IMPACT POLL -->
+    <section class="container poll-section" aria-labelledby="careerPollHeading">
+        <div class="poll-card">
+            <div class="poll-header">
+                <div class="poll-badge">
+                    <span>📊</span>
+                    <span>تقييم التجربة التعليمية والمهنية</span>
+                </div>
+                <h2 id="careerPollHeading" class="poll-title">استطلاع رأي تفاعلي: قد إيه البلان دي فادتك في مسيرتك المهنية؟</h2>
+                <p class="poll-subtitle">شارك تقييمك لتأثير الخطة على رحلتك من <span class="ltr" style="font-weight: 800; color: #60a5fa;">BIS</span> إلى <span class="ltr" style="font-weight: 800; color: #34d399;">Senior Data Engineer</span></p>
+            </div>
+
+            <!-- Poll Form View -->
+            <div id="pollFormView">
+                <div id="pollOptionsGrid" class="poll-options-grid"></div>
+
+                <div class="poll-highlights-box">
+                    <div class="poll-highlights-title">أكتر حاجة فرقت معاك في الخطة؟ <span style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600;">(يمكنك اختيار أكثر من عنصر)</span></div>
+                    <div id="pollHighlightsRow" class="poll-chips-row"></div>
+                </div>
+
+                <div>
+                    <label for="pollReflectionInput" style="display: block; font-size: 0.85rem; font-weight: 800; color: var(--text-secondary); margin-bottom: 0.45rem;">
+                        ملاحظة أو رسالة لنفسك في رحلتك القادمة (اختياري)...
+                    </label>
+                    <input type="text" id="pollReflectionInput" class="input-control" placeholder="اكتب هنا انطباعك أو هدفك القادم في رحلة هندسة البيانات...">
+                </div>
+
+                <div class="poll-submit-row">
+                    <span id="pollValidationMsg" style="font-size: 0.84rem; font-weight: 700; color: #f59e0b;"></span>
+                    <button type="button" class="btn btn-primary" style="padding: 0.72rem 1.65rem; font-size: 0.95rem;" onclick="submitCareerPoll()">
+                        <span>تسجيل رأيي</span>
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Poll Submitted Result View -->
+            <div id="pollResultView" class="hidden"></div>
+        </div>
+    </section>
+
+    <!-- ==================== SELF-CONTAINED VANILLA JAVASCRIPT ==================== -->
+    <script>
+        const STORAGE_KEY = 'ahmed_salama_bis_senior_de_roadmap_final';
+        const LEGACY_KEYS = [
+            'ahmed_salama_bis_senior_de_v5',
+            'ahmed_salama_bis_senior_de_roadmap_v4',
+            'bis_to_de_roadmap_v1',
+            'mis_to_de_roadmap_v1'
+        ];
+
+        // Exact 4 Stages, 11 Modules, and 42 Sub-tasks
+        const INITIAL_STAGES = [
+            {
+                id: 'stage-1',
+                num: 1,
+                colorHex: '#3b82f6',
+                gradCss: 'linear-gradient(90deg, #3b82f6, #6366f1)',
+                title: 'المرحلة الأولى: التأسيس المتين (البرمجة وقواعد البيانات المتقدمة)',
+                shortTitle: '1. التأسيس التقني',
+                duration: 'شهران',
+                tools: ['Advanced SQL', 'Python', 'Git', 'Linux'],
+                deliverable: 'سكريبتات سحب وتنظيف بيانات + حل 50 مسألة SQL',
+                deliverableDone: false,
+                description: 'في هذه المرحلة ستنتقل من مستوى SQL الأكاديمي في الكلية إلى المستوى الهندسي الفعلي، مع إتقان لغة البرمجة الأساسية للمجال.',
+                modules: [
+                    {
+                        id: 'm-1-1',
+                        title: 'إتقان SQL المتقدم (Advanced SQL)',
+                        description: 'استخدم محرك PostgreSQL للتطبيق العملي، وركز على كتابة استعلامات معقدة وعالية الكفاءة تشمل: Window Functions، وCTEs، وفهم الـ Indexes، وتحسين أداء الاستعلامات (Query Optimization)، ومبادئ الـ Transactions & ACID.',
+                        completed: false,
+                        expanded: true,
+                        mastery: 'لم يبدأ',
+                        notes: '',
+                        savedTime: '',
+                        links: [],
+                        subtasks: [
+                            { id: 'st-1-1-1', text: 'تنصيب PostgreSQL والتعامل مع قواعد البيانات من سطر الأوامر وpgAdmin', done: false },
+                            { id: 'st-1-1-2', text: 'إتقان Window Functions (ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD, Running Totals)', done: false },
+                            { id: 'st-1-1-3', text: 'كتابة استعلامات منظمة باستخدام CTEs و Recursive CTEs', done: false },
+                            { id: 'st-1-1-4', text: 'فهم أنواع الـ Indexes وتحسين أداء الاستعلامات باستخدام EXPLAIN ANALYZE', done: false },
+                            { id: 'st-1-1-5', text: 'تطبيق مبادئ Transactions و ACID Properties عملياً', done: false }
+                        ]
+                    },
+                    {
+                        id: 'm-1-2',
+                        title: 'بايثون لهندسة البيانات (Python for DE)',
+                        description: 'لا تحتاج لتعلم تطوير المواقع؛ ركز فقط على هياكل البيانات (Lists, Dictionaries)، التعامل مع الملفات بأنواعها (CSV, JSON, Parquet)، مكتبة Pandas للتعامل مع الجداول، سحب البيانات من الإنترنت عبر APIs باستخدام مكتبة requests، وإدارة البيئات الافتراضية (venv).',
+                        completed: false,
+                        expanded: true,
+                        mastery: 'لم يبدأ',
+                        notes: '',
+                        savedTime: '',
+                        links: [],
+                        subtasks: [
+                            { id: 'st-1-2-1', text: 'إتقان هياكل البيانات المتقدمة (Lists, Dictionaries, Sets, List Comprehensions)', done: false },
+                            { id: 'st-1-2-2', text: 'قراءة وكتابة وتحويل الملفات بصيغ CSV و JSON و Parquet', done: false },
+                            { id: 'st-1-2-3', text: 'تنظيف وتحليل الجداول باستخدام مكتبة Pandas', done: false },
+                            { id: 'st-1-2-4', text: 'سحب البيانات من APIs خارجية باستخدام مكتبة requests ومعالجة الأخطاء', done: false },
+                            { id: 'st-1-2-5', text: 'إدارة البيئات الافتراضية (venv) وتنظيم هيكل المشاريع البرمجية', done: false }
+                        ]
+                    },
+                    {
+                        id: 'm-1-3',
+                        title: 'أساسيات Linux و Git',
+                        description: 'تعلم أوامر سطر الأوامر الأساسية في Linux/Bash للتنقل وإدارة الملفات والعمليات، وتعلم Git & GitHub لحفظ نسخ الكود ومشاركته باحترافية.',
+                        completed: false,
+                        expanded: true,
+                        mastery: 'لم يبدأ',
+                        notes: '',
+                        savedTime: '',
+                        links: [],
+                        subtasks: [
+                            { id: 'st-1-3-1', text: 'إتقان أوامر Linux/Bash الأساسية للتنقل وإدارة الملفات والصلاحيات والعمليات', done: false },
+                            { id: 'st-1-3-2', text: 'كتابة Bash Scripts بسيطة لأتمتة تشغيل سكريبتات بايثون', done: false },
+                            { id: 'st-1-3-3', text: 'إتقان أوامر Git الأساسية (init, add, commit, branch, merge, pull, push)', done: false },
+                            { id: 'st-1-3-4', text: 'إنشاء حساب GitHub احترافي وتوثيق المشاريع بملفات README منظمة', done: false }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'stage-2',
+                num: 2,
+                colorHex: '#8b5cf6',
+                gradCss: 'linear-gradient(90deg, #8b5cf6, #a855f7)',
+                title: 'المرحلة الثانية: تصميم وبناء مستودعات البيانات (Data Warehousing)',
+                shortTitle: '2. مستودعات البيانات',
+                duration: 'شهر ونصف',
+                tools: ['Data Modeling', 'BigQuery/Snowflake', 'dbt'],
+                deliverable: 'تصميم Star Schema كامل وبناء نماذج تحويل بـ dbt',
+                deliverableDone: false,
+                description: 'هنا تظهر نقطة قوتك كطالب نظم معلومات إدارية (BIS)؛ لأنك تفهم طبيعة بيانات الشركات وكيفية ربطها لخدمة الإدارة.',
+                modules: [
+                    {
+                        id: 'm-2-1',
+                        title: 'نمذجة البيانات (Data Modeling)',
+                        description: 'ادرس الفرق الجوهري بين قواعد البيانات التشغيلية (OLTP) وقواعد البيانات التحليلية (OLAP). أتقن تصميم الـ Dimensional Modeling وتحديداً Star Schema و Snowflake Schema، وكيفية التعامل مع تغير البيانات التاريخية (Slowly Changing Dimensions - SCD).',
+                        completed: false,
+                        expanded: true,
+                        mastery: 'لم يبدأ',
+                        notes: '',
+                        savedTime: '',
+                        links: [],
+                        subtasks: [
+                            { id: 'st-2-1-1', text: 'فهم الفروق الجوهرية بين قواعد البيانات التشغيلية (OLTP) والتحليلية (OLAP)', done: false },
+                            { id: 'st-2-1-2', text: 'تصميم Dimensional Modeling وبناء جداول Fact و Dimension', done: false },
+                            { id: 'st-2-1-3', text: 'المقارنة والتطبيق العملي لـ Star Schema و Snowflake Schema', done: false },
+                            { id: 'st-2-1-4', text: 'تطبيق استراتيجيات التعامل مع تغير البيانات التاريخية (Slowly Changing Dimensions - SCD Type 1 & 2)', done: false }
+                        ]
+                    },
+                    {
+                        id: 'm-2-2',
+                        title: 'مستودعات البيانات السحابية وأداة dbt',
+                        description: 'أنشئ حساباً مجانياً على Google BigQuery أو Snowflake لتطبيق مفاهيم التخزين التحليلي، ثم تعلم أداة dbt (Data Build Tool) التي أصبحت المعيار الأساسي في الشركات لتحويل البيانات وتنظيمها داخل مستودع البيانات باستخدام SQL.',
+                        completed: false,
+                        expanded: true,
+                        mastery: 'لم يبدأ',
+                        notes: '',
+                        savedTime: '',
+                        links: [],
+                        subtasks: [
+                            { id: 'st-2-2-1', text: 'إنشاء حساب مجاني على Google BigQuery أو Snowflake وتحميل بيانات فعلية', done: false },
+                            { id: 'st-2-2-2', text: 'تهيئة مشروع dbt (Data Build Tool) وربطه بمستودع البيانات السحابي', done: false },
+                            { id: 'st-2-2-3', text: 'بناء نماذج التحويل (Staging, Intermediate, Marts) باستخدام SQL و Jinja', done: false },
+                            { id: 'st-2-2-4', text: 'إضافة اختبارات جودة البيانات (dbt Tests) وتوليد التوثيق التلقائي (dbt Docs)', done: false }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'stage-3',
+                num: 3,
+                colorHex: '#10b981',
+                gradCss: 'linear-gradient(90deg, #10b981, #14b8a6)',
+                title: 'المرحلة الثالثة: بناء خطوط البيانات والأتمتة (Orchestration & Cloud)',
+                shortTitle: '3. الأتمتة والسحابة',
+                duration: 'شهران',
+                tools: ['Apache Airflow', 'Docker', 'AWS (S3, RDS)'],
+                deliverable: 'بناء Pipeline أوتوماتيكي يعمل بجدول زمني على السحابة',
+                deliverableDone: false,
+                description: 'بدلاً من تشغيل الكود يدوياً، ستتعلم هنا كيف تجعل البيانات تتحرك وتُعالج تلقائياً وبشكل موثوق في بيئة سحابية.',
+                modules: [
+                    {
+                        id: 'm-3-1',
+                        title: 'الحاويات (Docker)',
+                        description: 'تعلم أساسيات Docker و Docker Compose؛ لأنك ستحتاجها لتشغيل قواعد البيانات وأدوات هندسة البيانات على جهازك دون تعقيدات التثبيت.',
+                        completed: false,
+                        expanded: true,
+                        mastery: 'لم يبدأ',
+                        notes: '',
+                        savedTime: '',
+                        links: [],
+                        subtasks: [
+                            { id: 'st-3-1-1', text: 'فهم مفاهيم Images و Containers و Volumes والشبكات في Docker', done: false },
+                            { id: 'st-3-1-2', text: 'كتابة ملف Dockerfile مخصص لتشغيل سكريبتات بايثون مع اعتمادياتها', done: false },
+                            { id: 'st-3-1-3', text: 'استخدام Docker Compose لتشغيل بيئة متكاملة (PostgreSQL + Airflow) محلياً', done: false }
+                        ]
+                    },
+                    {
+                        id: 'm-3-2',
+                        title: 'أتمتة العمليات (Apache Airflow)',
+                        description: 'تُعد Airflow الأداة الأكثر طلباً لمهندسي البيانات. تعلم كيفية بناء DAGs، وجدولة المهام، وإدارة الاعتماديات بين الخطوات، والتعامل مع الأخطاء عند فشل أي مهمة.',
+                        completed: false,
+                        expanded: true,
+                        mastery: 'لم يبدأ',
+                        notes: '',
+                        savedTime: '',
+                        links: [],
+                        subtasks: [
+                            { id: 'st-3-2-1', text: 'فهم معمارية Airflow وكيفية بناء DAGs وتحديد المهام (Tasks & Operators)', done: false },
+                            { id: 'st-3-2-2', text: 'جدولة خطوط البيانات (Cron Schedules) وإدارة الاعتماديات بين الخطوات', done: false },
+                            { id: 'st-3-2-3', text: 'إعداد آليات إعادة المحاولة (Retries) والتنبيهات عند فشل أي مهمة', done: false },
+                            { id: 'st-3-2-4', text: 'تمرير البيانات والمتغيرات بأمان باستخدام XComs و Airflow Variables/Connections', done: false }
+                        ]
+                    },
+                    {
+                        id: 'm-3-3',
+                        title: 'الحوسبة السحابية (AWS Cloud Fundamentals)',
+                        description: 'اختر مزوداً سحابياً واحداً فقط في البداية — ويُفضل AWS لانتشاره الواسع — وركز على الخدمات الأساسية للبيانات: التخزين السحابي (S3 لبناء Data Lake)، صلاحيات الأمان (IAM)، الخوادم (EC2)، وقواعد البيانات المُدارة (RDS).',
+                        completed: false,
+                        expanded: true,
+                        mastery: 'لم يبدأ',
+                        notes: '',
+                        savedTime: '',
+                        links: [],
+                        subtasks: [
+                            { id: 'st-3-3-1', text: 'إدارة صلاحيات الأمان والمستخدمين والأدوار عبر AWS IAM بأقل صلاحيات لازمة', done: false },
+                            { id: 'st-3-3-2', text: 'إنشاء وتنظيم حاويات التخزين السحابي AWS S3 لبناء Data Lake (Raw / Processed)', done: false },
+                            { id: 'st-3-3-3', text: 'إطلاق وإدارة خوادم افتراضية AWS EC2 وتوصيلها عن بُعد عبر SSH', done: false },
+                            { id: 'st-3-3-4', text: 'إنشاء قاعدة بيانات سحابية مُدارة باستخدام AWS RDS (PostgreSQL)', done: false }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'stage-4',
+                num: 4,
+                colorHex: '#f59e0b',
+                gradCss: 'linear-gradient(90deg, #f59e0b, #f97316)',
+                title: 'المرحلة الرابعة: البيانات الضخمة وبناء معرض الأعمال (Big Data & Portfolio)',
+                shortTitle: '4. البيانات الضخمة والمشاريع',
+                duration: 'شهر ونصف',
+                tools: ['PySpark', 'Parquet/Delta', 'Portfolio'],
+                deliverable: 'مشروعان متكاملان (End-to-End) على GitHub',
+                deliverableDone: false,
+                description: 'الشركات تبحث عن فهم عميق لمبادئ المعالجة الموزعة مع إثبات عملي لقدرتك على الربط بين الأدوات السابقة في مشاريع حقيقية.',
+                modules: [
+                    {
+                        id: 'm-4-1',
+                        title: 'أساسيات PySpark والبيانات الضخمة',
+                        description: 'افهم فكرة المعالجة الموزعة (Distributed Computing)، وتعلم أساسيات التعامل مع البيانات الضخمة باستخدام PySpark DataFrames، مع فهم أهمية صيغ تخزين البيانات الحديثة مثل Parquet و Delta Lake.',
+                        completed: false,
+                        expanded: true,
+                        mastery: 'لم يبدأ',
+                        notes: '',
+                        savedTime: '',
+                        links: [],
+                        subtasks: [
+                            { id: 'st-4-1-1', text: 'فهم مبادئ المعالجة الموزعة (Distributed Computing, Driver, Executors, Partitions)', done: false },
+                            { id: 'st-4-1-2', text: 'قراءة ومعالجة وتحويل البيانات الضخمة باستخدام PySpark DataFrames و Spark SQL', done: false },
+                            { id: 'st-4-1-3', text: 'فهم مزايا وتطبيق صيغ التخزين الحديثة مثل Apache Parquet و Delta Lake (ACID على Data Lake)', done: false }
+                        ]
+                    },
+                    {
+                        id: 'm-4-2',
+                        title: 'تنفيذ مشروعين متكاملين (Capstone Projects)',
+                        description: 'ادمج كل ما تعلمته في مشروعين من البداية للنهاية (مثلاً: سحب بيانات حية من API يومياً باستخدام Python، تخزينها في AWS S3، أتمتة العملية بـ Airflow، وتحويلها بـ dbt داخل مستودع بيانات). ارفع الكود على GitHub مع رسم مخطط معماري (Architecture Diagram) واضح لكل مشروع.',
+                        completed: false,
+                        expanded: true,
+                        mastery: 'لم يبدأ',
+                        notes: '',
+                        savedTime: '',
+                        links: [],
+                        subtasks: [
+                            { id: 'st-4-2-1', text: 'بناء المشروع الأول (End-to-End Batch Pipeline): سحب بيانات حية من API بـ Python -> تخزينها في S3 -> جدولتها بـ Airflow -> تحويلها بـ dbt داخل BigQuery/Snowflake', done: false },
+                            { id: 'st-4-2-2', text: 'بناء المشروع الثاني (Big Data & Analytics Pipeline): معالجة بيانات ضخمة بـ PySpark وحفظها بصيغة Parquet/Delta مع لوحة تحليلية', done: false },
+                            { id: 'st-4-2-3', text: 'رسم مخطط معماري (Architecture Diagram) واضح لكل مشروع ورفع الكود موثقاً بالكامل على GitHub', done: false }
+                        ]
+                    },
+                    {
+                        id: 'm-4-3',
+                        title: 'التحضير للمقابلات التقنية (Senior Data Engineer Readiness)',
+                        description: 'خصص آخر 3 أسابيع لحل مسائل SQL و Python على منصات مثل StrataScratch و LeetCode، ومراجعة أسئلة تصميم الجداول (Data Modeling Case Studies).',
+                        completed: false,
+                        expanded: true,
+                        mastery: 'لم يبدأ',
+                        notes: '',
+                        savedTime: '',
+                        links: [],
+                        subtasks: [
+                            { id: 'st-4-3-1', text: 'تخصيص آخر 3 أسابيع لحل مسائل SQL و Python متقدمة على StrataScratch و LeetCode', done: false },
+                            { id: 'st-4-3-2', text: 'مراجعة وتطبيق دراسات حالة تصميم الجداول ومستودعات البيانات (Data Modeling Case Studies)', done: false },
+                            { id: 'st-4-3-3', text: 'تجهيز السيرة الذاتية (CV) وحساب LinkedIn لإبراز مشاريع الـ End-to-End وخلفية BIS', done: false }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // Global State
+        let state = {
+            stages: JSON.parse(JSON.stringify(INITIAL_STAGES)),
+            sqlSolved: 0,
+            studyDays: 0,
+            theme: 'dark',
+            activeTab: 'roadmap',
+            filter: 'all',
+            search: '',
+            poll: {
+                selectedOption: '',
+                highlights: [],
+                reflection: '',
+                submitted: false,
+                submittedAt: ''
+            }
+        };
+
+        const POLL_OPTIONS = [
+            {
+                id: 'turning-point',
+                title: '🚀 نقطة تحول حقيقية',
+                desc: 'نظّمت طريقي بالكامل وخلتني جاهز لسوق العمل',
+                score: 100,
+                message: 'عاش يا Ahmed Salama! وضوح الرؤية وتنظيم المسار هما أهم خطوة للوصول لمستوى Senior Data Engineer بثبات واحترافية.'
+            },
+            {
+                id: 'very-useful',
+                title: '💡 مفيدة جداً وواضحة',
+                desc: 'ربطتلي دراسة BIS بالواقع العملي لهندسة البيانات',
+                score: 90,
+                message: 'ممتاز يا Ahmed Salama! استثمار خلفيتك في BIS وربطها بأدوات مستودعات البيانات والسحابة يمنحك ميزة تنافسية قوية.'
+            },
+            {
+                id: 'great-step',
+                title: '📈 خطوة ممتازة للأمام',
+                desc: 'ساعدتني ألتزم وأبني مشاريع حقيقية',
+                score: 85,
+                message: 'استمر بنفس الالتزام يا Ahmed Salama! المشاريع العملية الموثقة على GitHub هي أقوى دليل على مهاراتك.'
+            },
+            {
+                id: 'good-start',
+                title: '🛠️ بداية كويسة',
+                desc: 'محتاجة تطبيق أكتر مني عشان أحكم بالكامل',
+                score: 70,
+                message: 'بداية موفقة يا Ahmed Salama! كل ساعة تطبيق عملي تقربك خطوة أكبر من إتقان الأدوات وبناء خبرتك.'
+            },
+            {
+                id: 'just-starting',
+                title: '🤔 لسه في البداية',
+                desc: 'بدأت أستكشف الخطوات الأولى',
+                score: 60,
+                message: 'أهلاً بك في بداية الرحلة يا Ahmed Salama! الاستمرارية اليومية (2–3 ساعات) ستصنع فارقاً ضخماً خلال الأشهر القادمة.'
+            }
+        ];
+
+        const POLL_HIGHLIGHTS = [
+            'ترتيب المراحل والوقت',
+            'التطبيق العملي والمشاريع',
+            'تتبع الإنجاز وتدوين الملاحظات',
+            'تحدي الـ 50 مسألة SQL',
+            'ربط BIS بـ Senior DE'
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAndMigrateState();
+            applyThemeUI();
+            renderAll();
         });
-      });
 
-      bindDynamicEvents();
-      updateDashboard();
-    }
-
-    function bindDynamicEvents() {
-      document.querySelectorAll(".task-item").forEach(item => {
-        item.addEventListener("click", (e) => {
-          const taskId = item.getAttribute("data-task-id");
-          const checkbox = item.querySelector("input[type='checkbox']");
-          if (e.target !== checkbox) {
-            checkbox.checked = !checkbox.checked;
-          }
-          state.completedTasks[taskId] = checkbox.checked;
-          saveState();
-          renderRoadmap();
-        });
-      });
-
-      document.querySelectorAll(".journal-toggle").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const modId = btn.getAttribute("data-toggle-journal");
-          const panel = document.getElementById(`journal-${modId}`);
-          panel.classList.toggle("open");
-        });
-      });
-
-      document.querySelectorAll(".mastery-select").forEach(sel => {
-        sel.addEventListener("change", () => {
-          const modId = sel.getAttribute("data-mod");
-          state.mastery[modId] = sel.value;
-          saveState();
-        });
-      });
-
-      document.querySelectorAll(".note-area").forEach(area => {
-        area.addEventListener("input", () => {
-          const modId = area.getAttribute("data-mod");
-          state.notes[modId] = area.value;
-          saveState();
-        });
-      });
-
-      document.querySelectorAll(".add-res-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const modId = btn.getAttribute("data-mod");
-          const titleInput = document.getElementById(`res-title-${modId}`);
-          const urlInput = document.getElementById(`res-url-${modId}`);
-          const title = titleInput.value.trim();
-          const url = urlInput.value.trim();
-          if (!title || !url) return;
-          if (!state.resources[modId]) state.resources[modId] = [];
-          state.resources[modId].push({ title, url });
-          saveState();
-          renderRoadmap();
-          document.getElementById(`journal-${modId}`).classList.add("open");
-        });
-      });
-
-      document.querySelectorAll(".del-res-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const modId = btn.getAttribute("data-mod");
-          const idx = Number(btn.getAttribute("data-idx"));
-          if (state.resources[modId]) {
-            state.resources[modId].splice(idx, 1);
-            saveState();
-            renderRoadmap();
-            document.getElementById(`journal-${modId}`).classList.add("open");
-          }
-        });
-      });
-    }
-
-    function downloadFile(filename, content, type) {
-      const blob = new Blob([content], { type });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    // Global Controls
-    document.getElementById("themeToggle").addEventListener("click", () => {
-      state.theme = state.theme === "dark" ? "light" : "dark";
-      saveState();
-      applyTheme();
-    });
-
-    document.getElementById("sqlPlus").addEventListener("click", () => {
-      if (state.sqlSolved < 50) {
-        state.sqlSolved++;
-        saveState();
-        updateDashboard();
-      }
-    });
-
-    document.getElementById("sqlMinus").addEventListener("click", () => {
-      if (state.sqlSolved > 0) {
-        state.sqlSolved--;
-        saveState();
-        updateDashboard();
-      }
-    });
-
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        state.activePhase = btn.getAttribute("data-phase");
-        renderRoadmap();
-      });
-    });
-
-    document.getElementById("exportMdBtn").addEventListener("click", () => {
-      let md = `# 📊 تقرير تقدم خارطة طريق مهندس البيانات\n\n`;
-      md += `- **تحدي 50 مسألة SQL:** ${state.sqlSolved} / 50\n\n---\n\n`;
-
-      ROADMAP_DATA.forEach(phase => {
-        md += `## ${phase.title}\n\n`;
-        phase.modules.forEach(mod => {
-          md += `### ${mod.title} (${mod.en})\n`;
-          mod.tasks.forEach(t => {
-            const mark = state.completedTasks[t.id] ? "x" : " ";
-            md += `- [${mark}] ${t.text}\n`;
-          });
-          if (state.notes[mod.id] && state.notes[mod.id].trim()) {
-            md += `\n> **ملاحظات:** ${state.notes[mod.id].trim()}\n`;
-          }
-          const links = state.resources[mod.id] || [];
-          if (links.length) {
-            md += `\n**الروابط والمشاريع:**\n`;
-            links.forEach(l => {
-              md += `- [${l.title}](${l.url})\n`;
-            });
-          }
-          md += `\n`;
-        });
-      });
-
-      downloadFile("data-engineer-study-report.md", md, "text/markdown;charset=utf-8");
-    });
-
-    document.getElementById("exportJsonBtn").addEventListener("click", () => {
-      downloadFile("data-engineer-roadmap-backup.json", JSON.stringify(state, null, 2), "application/json");
-    });
-
-    document.getElementById("importJsonBtn").addEventListener("click", () => {
-      document.getElementById("importFileInput").click();
-    });
-
-    document.getElementById("importFileInput").addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        try {
-          const imported = JSON.parse(ev.target.result);
-          state = { ...state, ...imported };
-          saveState();
-          applyTheme();
-          renderRoadmap();
-          alert("تم استيراد النسخة الاحتياطية بنجاح!");
-        } catch {
-          alert("ملف JSON غير صالح.");
+        // Normalize MIS -> BIS and Junior -> Senior in migrated notes
+        function normalizeUserText(txt) {
+            if (!txt || typeof txt !== 'string') return '';
+            return txt
+                .replace(/\bMIS\b/gi, 'BIS')
+                .replace(/\bJunior\b/gi, 'Senior')
+                .replace(/جونيور/g, 'سينيور');
         }
-      };
-      reader.readAsText(file);
-    });
 
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      if (confirm("هل أنت متأكد من مسح جميع بيانات التقدم والملاحظات؟")) {
-        localStorage.removeItem(STORAGE_KEY);
-        state = { theme: state.theme, completedTasks: {}, sqlSolved: 0, notes: {}, mastery: {}, resources: {}, activePhase: "all" };
-        renderRoadmap();
-      }
-    });
+        function loadAndMigrateState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.stages) && parsed.stages.length === 4) {
+                        state.stages = INITIAL_STAGES.map((seedStage, sIdx) => {
+                            const savedStage = parsed.stages[sIdx] || {};
+                            return {
+                                ...seedStage,
+                                deliverableDone: Boolean(savedStage.deliverableDone),
+                                modules: seedStage.modules.map((seedMod, mIdx) => {
+                                    const savedMod = (savedStage.modules || [])[mIdx] || {};
+                                    return {
+                                        ...seedMod,
+                                        completed: Boolean(savedMod.completed),
+                                        expanded: savedMod.expanded !== undefined ? Boolean(savedMod.expanded) : true,
+                                        mastery: savedMod.mastery || seedMod.mastery,
+                                        notes: normalizeUserText(savedMod.notes || ''),
+                                        savedTime: savedMod.savedTime || '',
+                                        links: Array.isArray(savedMod.links) ? savedMod.links : [],
+                                        subtasks: seedMod.subtasks.map((seedSub, subIdx) => {
+                                            const savedSub = (savedMod.subtasks || [])[subIdx] || {};
+                                            return {
+                                                ...seedSub,
+                                                done: Boolean(savedSub.done)
+                                            };
+                                        })
+                                    };
+                                })
+                            };
+                        });
+                    }
+                    if (typeof parsed.sqlSolved === 'number') state.sqlSolved = Math.max(0, parsed.sqlSolved);
+                    if (typeof parsed.studyDays === 'number') state.studyDays = Math.max(0, parsed.studyDays);
+                    if (parsed.theme === 'light' || parsed.theme === 'dark') state.theme = parsed.theme;
+                    if (parsed.poll && typeof parsed.poll === 'object') {
+                        state.poll = {
+                            selectedOption: parsed.poll.selectedOption || '',
+                            highlights: Array.isArray(parsed.poll.highlights) ? parsed.poll.highlights : [],
+                            reflection: parsed.poll.reflection || '',
+                            submitted: Boolean(parsed.poll.submitted),
+                            submittedAt: parsed.poll.submittedAt || ''
+                        };
+                    }
+                    return;
+                }
 
-    // Init
-    loadState();
-    applyTheme();
-    renderRoadmap();
-  </script>
+                // Migrate from any earlier version in this session
+                for (let k = 0; k < LEGACY_KEYS.length; k++) {
+                    const oldRaw = localStorage.getItem(LEGACY_KEYS[k]);
+                    if (oldRaw) {
+                        const oldData = JSON.parse(oldRaw);
+                        if (typeof oldData.sqlCount === 'number') state.sqlSolved = Math.max(0, oldData.sqlCount);
+                        if (typeof oldData.sqlSolved === 'number') state.sqlSolved = Math.max(0, oldData.sqlSolved);
+                        const oldList = oldData.stages || oldData.phases || [];
+                        oldList.forEach((op, idx) => {
+                            const targetStage = state.stages[idx];
+                            if (!targetStage) return;
+                            if (op.deliverableDone) targetStage.deliverableDone = true;
+                            const oldMods = op.modules || op.topics || [];
+                            oldMods.forEach((om, mIdx) => {
+                                const targetMod = targetStage.modules[mIdx];
+                                if (!targetMod) return;
+                                if (om.notes && om.notes.trim()) {
+                                    targetMod.notes = normalizeUserText(om.notes.trim());
+                                    targetMod.savedTime = 'مُستعاد تلقائياً';
+                                }
+                                if (Array.isArray(om.links)) {
+                                    targetMod.links = om.links;
+                                } else if (om.link && om.link.trim()) {
+                                    targetMod.links.push({ title: 'رابط محفوظ', url: om.link.trim() });
+                                }
+                                if (om.completed) {
+                                    targetMod.completed = true;
+                                    targetMod.mastery = 'إتقان كامل';
+                                    targetMod.subtasks.forEach(s => s.done = true);
+                                } else if (Array.isArray(om.subtasks)) {
+                                    om.subtasks.forEach((os, sIdx) => {
+                                        if (os && os.done && targetMod.subtasks[sIdx]) {
+                                            targetMod.subtasks[sIdx].done = true;
+                                        }
+                                    });
+                                }
+                            });
+                        });
+                        persistState();
+                        break;
+                    }
+                }
+            } catch (err) {
+                console.warn('State initialization fallback:', err);
+            }
+        }
+
+        let saveTimeout = null;
+        function persistState() {
+            try {
+                const payload = {
+                    owner: 'Ahmed Salama',
+                    track: 'BIS to Senior Data Engineer',
+                    stages: state.stages,
+                    sqlSolved: state.sqlSolved,
+                    studyDays: state.studyDays,
+                    theme: state.theme,
+                    poll: state.poll,
+                    updatedAt: new Date().toISOString()
+                };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+                const indicator = document.getElementById('saveIndicatorText');
+                if (indicator) {
+                    indicator.textContent = 'جاري الحفظ...';
+                    clearTimeout(saveTimeout);
+                    saveTimeout = setTimeout(() => {
+                        indicator.textContent = 'تم الحفظ تلقائياً';
+                    }, 350);
+                }
+            } catch (err) {
+                console.warn('Persist warning:', err);
+            }
+        }
+
+        // Theme Toggle
+        function toggleTheme() {
+            state.theme = state.theme === 'dark' ? 'light' : 'dark';
+            applyThemeUI();
+            persistState();
+        }
+
+        function applyThemeUI() {
+            const root = document.documentElement;
+            const sun = document.getElementById('sunIcon');
+            const moon = document.getElementById('moonIcon');
+            if (state.theme === 'dark') {
+                root.classList.add('dark');
+                if (sun) sun.classList.remove('hidden');
+                if (moon) moon.classList.add('hidden');
+            } else {
+                root.classList.remove('dark');
+                if (sun) sun.classList.add('hidden');
+                if (moon) moon.classList.remove('hidden');
+            }
+        }
+
+        // Tab Navigation
+        function switchTab(tab) {
+            state.activeTab = tab;
+            ['roadmap', 'table', 'journal'].forEach(name => {
+                const view = document.getElementById('view-' + name);
+                const btn = document.getElementById('nav-tab-' + name);
+                if (!view || !btn) return;
+                if (name === tab) {
+                    view.classList.remove('hidden');
+                    btn.classList.add('active');
+                } else {
+                    view.classList.add('hidden');
+                    btn.classList.remove('active');
+                }
+            });
+            if (tab === 'table') renderSummaryTable();
+            if (tab === 'journal') renderJournal();
+        }
+
+        // Progress Calculations
+        function getStageStats(stage) {
+            const totalUnits = stage.modules.reduce((acc, m) => acc + m.subtasks.length, 0) + 1;
+            const doneUnits = stage.modules.reduce((acc, m) => acc + m.subtasks.filter(s => s.done).length, 0) + (stage.deliverableDone ? 1 : 0);
+            const pct = totalUnits > 0 ? Math.round((doneUnits / totalUnits) * 100) : 0;
+            const isComplete = stage.deliverableDone && stage.modules.every(m => m.completed);
+            return { totalUnits, doneUnits, pct, isComplete };
+        }
+
+        function getGlobalStats() {
+            let stagesDone = 0;
+            let modulesTotal = 0;
+            let modulesDone = 0;
+            let subtasksTotal = 0;
+            let subtasksDone = 0;
+            let deliverablesDone = 0;
+
+            state.stages.forEach(st => {
+                const stStats = getStageStats(st);
+                if (stStats.isComplete) stagesDone++;
+                if (st.deliverableDone) deliverablesDone++;
+                st.modules.forEach(m => {
+                    modulesTotal++;
+                    if (m.completed) modulesDone++;
+                    m.subtasks.forEach(s => {
+                        subtasksTotal++;
+                        if (s.done) subtasksDone++;
+                    });
+                });
+            });
+
+            const totalMilestones = subtasksTotal + state.stages.length; // 42 + 4 = 46
+            const doneMilestones = subtasksDone + deliverablesDone;
+            const pct = totalMilestones > 0 ? Math.round((doneMilestones / totalMilestones) * 100) : 0;
+
+            return {
+                stagesDone,
+                stagesTotal: state.stages.length,
+                modulesDone,
+                modulesTotal,
+                subtasksDone,
+                subtasksTotal,
+                deliverablesDone,
+                deliverablesTotal: state.stages.length,
+                doneMilestones,
+                totalMilestones,
+                pct
+            };
+        }
+
+        function getModuleStatus(mod) {
+            if (mod.completed) return { key: 'completed', label: 'مكتمل', cls: 'badge-done' };
+            const hasAny = mod.subtasks.some(s => s.done) || mod.mastery !== 'لم يبدأ' || (mod.notes && mod.notes.trim().length > 0);
+            if (hasAny) return { key: 'in-progress', label: 'قيد التنفيذ', cls: 'badge-prog' };
+            return { key: 'not-started', label: 'لم يبدأ', cls: 'badge-none' };
+        }
+
+        // Render Live Dashboard
+        function renderDashboard() {
+            const stats = getGlobalStats();
+
+            const circle = document.getElementById('readinessCircle');
+            const pctEl = document.getElementById('readinessPercent');
+            const titleEl = document.getElementById('readinessSummaryTitle');
+            const subEl = document.getElementById('readinessSubText');
+            const linearEl = document.getElementById('readinessLinearFill');
+
+            if (pctEl) pctEl.textContent = stats.pct + '%';
+            if (linearEl) linearEl.style.width = stats.pct + '%';
+            if (subEl) subEl.textContent = `${stats.doneMilestones} من ${stats.totalMilestones} إنجازاً مكتمل`;
+
+            if (titleEl) {
+                if (stats.pct === 0) titleEl.textContent = 'جاهز للانطلاق';
+                else if (stats.pct < 35) titleEl.textContent = 'مرحلة التأسيس القوي';
+                else if (stats.pct < 70) titleEl.textContent = 'تقدم هندسي متميز';
+                else if (stats.pct < 100) titleEl.textContent = 'مشارف الجاهزية الكاملة';
+                else titleEl.textContent = 'جاهز لوظيفة Senior Data Engineer';
+            }
+
+            if (circle) {
+                const circumference = 219.91;
+                circle.style.strokeDashoffset = circumference - (stats.pct / 100) * circumference;
+            }
+
+            // 4 Color-Coded Mini Stage Progress Bars
+            const miniBars = document.getElementById('stageMiniBars');
+            if (miniBars) {
+                miniBars.innerHTML = state.stages.map(st => {
+                    const sStats = getStageStats(st);
+                    return `
+                        <div class="stage-mini-item">
+                            <div class="stage-mini-header">
+                                <span><span class="stage-dot" style="background: ${st.colorHex};"></span>${escapeHtml(st.shortTitle)}</span>
+                                <span class="ltr" style="color: ${st.colorHex};">${sStats.pct}%</span>
+                            </div>
+                            <div class="progress-bg" style="height: 7px;">
+                                <div class="progress-bar-fill" style="width: ${sStats.pct}%; background: ${st.gradCss};"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // 50 SQL Counter Widget
+            const sqlLabel = document.getElementById('sqlRatioLabel');
+            const sqlFill = document.getElementById('sqlProgressFill');
+            const sqlInput = document.getElementById('sqlDirectInput');
+            const sqlBadge = document.getElementById('sqlStatusBadgeArea');
+
+            if (sqlLabel) sqlLabel.textContent = `${state.sqlSolved} / 50`;
+            if (sqlInput) sqlInput.value = state.sqlSolved;
+            if (sqlFill) {
+                const pct = Math.min(100, Math.round((state.sqlSolved / 50) * 100));
+                sqlFill.style.width = pct + '%';
+            }
+            if (sqlBadge) {
+                if (state.sqlSolved >= 50) {
+                    sqlBadge.innerHTML = `<span class="celebration-tag">إنجاز مكتمل: أتممت 50/50 مسألة SQL!</span>`;
+                } else {
+                    sqlBadge.innerHTML = `<span class="panel-sub">متبقي ${50 - state.sqlSolved} مسألة لإتمام تحدي المرحلة الأولى</span>`;
+                }
+            }
+
+            const studyDaysEl = document.getElementById('studyDaysLabel');
+            if (studyDaysEl) studyDaysEl.textContent = `${state.studyDays} يوم`;
+
+            // KPI Cards
+            const kpiStages = document.getElementById('kpiStages');
+            const kpiModules = document.getElementById('kpiModules');
+            const kpiSubtasks = document.getElementById('kpiSubtasks');
+            const kpiDeliverables = document.getElementById('kpiDeliverables');
+
+            if (kpiStages) kpiStages.textContent = `${stats.stagesDone} / ${stats.stagesTotal}`;
+            if (kpiModules) kpiModules.textContent = `${stats.modulesDone} / ${stats.modulesTotal}`;
+            if (kpiSubtasks) kpiSubtasks.textContent = `${stats.subtasksDone} / ${stats.subtasksTotal}`;
+            if (kpiDeliverables) kpiDeliverables.textContent = `${stats.deliverablesDone} / ${stats.deliverablesTotal}`;
+        }
+
+        function changeSqlCount(delta) {
+            state.sqlSolved = Math.max(0, state.sqlSolved + delta);
+            persistState();
+            renderDashboard();
+        }
+
+        function setSqlDirect(val) {
+            const num = parseInt(val, 10);
+            state.sqlSolved = isNaN(num) ? 0 : Math.max(0, num);
+            persistState();
+            renderDashboard();
+        }
+
+        function addStudyDay() {
+            state.studyDays = (state.studyDays || 0) + 1;
+            persistState();
+            renderDashboard();
+        }
+
+        function onSearchInput(val) {
+            state.search = (val || '').trim().toLowerCase();
+            renderRoadmap();
+        }
+
+        function setFilter(filterKey) {
+            state.filter = filterKey;
+            document.querySelectorAll('[data-filter]').forEach(btn => {
+                if (btn.getAttribute('data-filter') === filterKey) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+            renderRoadmap();
+        }
+
+        function expandAllModules(open) {
+            state.stages.forEach(st => st.modules.forEach(m => m.expanded = open));
+            persistState();
+            renderRoadmap();
+        }
+
+        function clearFilters() {
+            state.search = '';
+            const box = document.getElementById('searchBox');
+            if (box) box.value = '';
+            setFilter('all');
+        }
+
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        // Render View 1: Interactive Roadmap
+        function renderRoadmap() {
+            const container = document.getElementById('stagesContainer');
+            const emptyCard = document.getElementById('noResultsCard');
+            if (!container) return;
+
+            let visibleStages = 0;
+
+            const html = state.stages.map(stage => {
+                const matchingModules = stage.modules.filter(mod => {
+                    const status = getModuleStatus(mod);
+                    if (state.filter === 'completed' && !mod.completed) return false;
+                    if (state.filter === 'in-progress' && status.key !== 'in-progress') return false;
+                    if (state.filter === 'has-notes' && (!mod.notes || mod.notes.trim().length === 0)) return false;
+
+                    if (state.search) {
+                        const q = state.search;
+                        const inTitle = mod.title.toLowerCase().includes(q);
+                        const inDesc = mod.description.toLowerCase().includes(q);
+                        const inNotes = (mod.notes || '').toLowerCase().includes(q);
+                        const inTools = stage.tools.some(t => t.toLowerCase().includes(q));
+                        const inSubs = mod.subtasks.some(s => s.text.toLowerCase().includes(q));
+                        if (!inTitle && !inDesc && !inNotes && !inTools && !inSubs) return false;
+                    }
+                    return true;
+                });
+
+                if (matchingModules.length === 0) return '';
+                visibleStages++;
+
+                const sStats = getStageStats(stage);
+
+                return `
+                    <section class="stage-block stage-theme-${stage.num}">
+                        <!-- Stage Header Card -->
+                        <div class="stage-header-card">
+                            <div class="stage-top-row">
+                                <div class="stage-title-wrap">
+                                    <div class="stage-num-box ltr">0${stage.num}</div>
+                                    <div>
+                                        <span class="stage-duration-badge">المدة المقترحة: ${escapeHtml(stage.duration)}</span>
+                                        <h2 class="stage-title">${escapeHtml(stage.title)}</h2>
+                                        <p class="stage-desc">${escapeHtml(stage.description)}</p>
+                                    </div>
+                                </div>
+
+                                <div class="stage-progress-box">
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 800; margin-bottom: 0.45rem;">
+                                        <span>إنجاز المرحلة</span>
+                                        <span class="ltr" style="color: ${stage.colorHex};">${sStats.pct}%</span>
+                                    </div>
+                                    <div class="progress-bg">
+                                        <div class="progress-bar-fill stage-fill" style="width: ${sStats.pct}%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Interactive Deliverable Card -->
+                            <label class="deliverable-card ${stage.deliverableDone ? 'completed' : ''}">
+                                <input type="checkbox" class="chk-box" ${stage.deliverableDone ? 'checked' : ''} onchange="toggleDeliverable('${stage.id}')">
+                                <div>
+                                    <div class="deliverable-label">المخرج العملي المطلوب ${stage.deliverableDone ? '— تم الإنجاز' : ''}</div>
+                                    <div class="deliverable-value">${escapeHtml(stage.deliverable)}</div>
+                                </div>
+                            </label>
+
+                            <!-- Core Tools -->
+                            <div class="tools-row">
+                                <span style="font-size: 0.8rem; font-weight: 800; color: var(--text-muted);">الأدوات والتقنيات الأساسية:</span>
+                                ${stage.tools.map(tool => `<span class="tool-badge ltr">${escapeHtml(tool)}</span>`).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Skill Modules -->
+                        <div class="modules-stack">
+                            ${matchingModules.map(mod => renderModuleHTML(stage, mod)).join('')}
+                        </div>
+                    </section>
+                `;
+            }).join('');
+
+            container.innerHTML = html;
+            if (emptyCard) {
+                if (visibleStages === 0) emptyCard.classList.remove('hidden');
+                else emptyCard.classList.add('hidden');
+            }
+        }
+
+        function renderModuleHTML(stage, mod) {
+            const status = getModuleStatus(mod);
+            const doneCount = mod.subtasks.filter(s => s.done).length;
+            const totalCount = mod.subtasks.length;
+            const masteryLevels = ['لم يبدأ', 'قيد التعلم', 'تطبيق عملي', 'إتقان كامل'];
+
+            return `
+                <article class="module-card ${mod.completed ? 'is-done' : ''}">
+                    <div class="module-top">
+                        <div class="module-info">
+                            <input type="checkbox" class="chk-box" ${mod.completed ? 'checked' : ''} onchange="toggleModuleComplete('${stage.id}', '${mod.id}')" title="تم الإنجاز">
+                            <div>
+                                <div class="module-heading-row">
+                                    <h3 class="module-name">${escapeHtml(mod.title)}</h3>
+                                    <span class="badge-pill ${status.cls}">${status.label}</span>
+                                    <span class="badge-pill badge-none ltr">${doneCount}/${totalCount}</span>
+                                </div>
+                                <p class="module-summary">${escapeHtml(mod.description)}</p>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn btn-secondary" style="padding: 0.42rem 0.8rem; font-size: 0.78rem;" onclick="toggleModuleExpand('${stage.id}', '${mod.id}')">
+                            ${mod.expanded ? 'طي التفاصيل ▲' : 'عرض التفاصيل ▼'}
+                        </button>
+                    </div>
+
+                    <div class="module-details ${mod.expanded ? '' : 'hidden'}">
+
+                        <!-- Mastery Selector -->
+                        <div class="mastery-strip">
+                            <span style="font-size: 0.82rem; font-weight: 800; color: var(--text-secondary);">مستوى الإتقان الحالي:</span>
+                            <div class="mastery-pills">
+                                ${masteryLevels.map(lvl => `
+                                    <button type="button" class="mastery-choice ${mod.mastery === lvl ? 'active' : ''}" onclick="setMastery('${stage.id}', '${mod.id}', '${lvl}')">
+                                        ${lvl}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Subtasks Checklist -->
+                        <div>
+                            <div style="font-size: 0.85rem; font-weight: 800; margin-bottom: 0.6rem; color: var(--text-primary);">
+                                المهام التطبيقية التفصيلية:
+                            </div>
+                            <div class="subtasks-list">
+                                ${mod.subtasks.map(st => `
+                                    <label class="subtask-row">
+                                        <input type="checkbox" class="chk-box" ${st.done ? 'checked' : ''} onchange="toggleSubtask('${stage.id}', '${mod.id}', '${st.id}')">
+                                        <span class="subtask-label ${st.done ? 'checked' : ''}">${escapeHtml(st.text)}</span>
+                                    </label>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Notes & Links Box -->
+                        <div class="learning-box">
+                            <div class="learning-box-top">
+                                <label for="notes-${mod.id}" class="learning-title">ما تعلمته من هذه المهارة (ملخص وملاحظات)</label>
+                                <span id="saved-time-${mod.id}" class="saved-indicator">
+                                    ${mod.savedTime ? 'تم الحفظ تلقائياً (' + escapeHtml(mod.savedTime) + ')' : 'تم الحفظ تلقائياً'}
+                                </span>
+                            </div>
+
+                            <textarea id="notes-${mod.id}" class="learning-textarea" oninput="updateNotes('${stage.id}', '${mod.id}', this.value)" placeholder="سجّل هنا أهم المفاهيم والأوامر والاستنتاجات العملية التي تعلمتها من هذه المهارة...">${escapeHtml(mod.notes)}</textarea>
+
+                            <!-- GitHub / Docs Links -->
+                            <div class="links-wrapper">
+                                <span style="font-size: 0.8rem; font-weight: 800; color: var(--text-secondary);">روابط المشاريع والمصادر (<span class="ltr">GitHub / Docs</span>):</span>
+                                <div class="link-form-row">
+                                    <input type="text" id="ltitle-${mod.id}" class="input-control" placeholder="عنوان الرابط (مثال: مستودع المشروع على GitHub)">
+                                    <input type="url" id="lurl-${mod.id}" class="input-control ltr" placeholder="https://github.com/...">
+                                    <button type="button" class="btn btn-primary" style="padding: 0.5rem 0.95rem; font-size: 0.8rem;" onclick="addLink('${stage.id}', '${mod.id}')">+ إضافة رابط</button>
+                                </div>
+                                <div class="saved-links-list">
+                                    ${(mod.links || []).map((lnk, idx) => {
+                                        const href = /^https?:\/\//i.test(lnk.url) ? lnk.url : 'https://' + lnk.url;
+                                        return `
+                                            <span class="saved-link-tag">
+                                                <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(lnk.title || lnk.url)} ↗</a>
+                                                <button type="button" class="del-link-btn" title="حذف الرابط" onclick="removeLink('${stage.id}', '${mod.id}', ${idx})">×</button>
+                                            </span>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </article>
+            `;
+        }
+
+        // Interactive Actions
+        function toggleDeliverable(stageId) {
+            const st = state.stages.find(s => s.id === stageId);
+            if (!st) return;
+            st.deliverableDone = !st.deliverableDone;
+            persistState();
+            renderDashboard();
+            renderRoadmap();
+        }
+
+        function toggleModuleComplete(stageId, modId) {
+            const st = state.stages.find(s => s.id === stageId);
+            const mod = st?.modules.find(m => m.id === modId);
+            if (!mod) return;
+            mod.completed = !mod.completed;
+            mod.subtasks.forEach(s => s.done = mod.completed);
+            if (mod.completed) mod.mastery = 'إتقان كامل';
+            else if (mod.mastery === 'إتقان كامل') mod.mastery = 'لم يبدأ';
+            persistState();
+            renderDashboard();
+            renderRoadmap();
+        }
+
+        function toggleSubtask(stageId, modId, subId) {
+            const st = state.stages.find(s => s.id === stageId);
+            const mod = st?.modules.find(m => m.id === modId);
+            const sub = mod?.subtasks.find(s => s.id === subId);
+            if (!sub) return;
+            sub.done = !sub.done;
+
+            const allDone = mod.subtasks.every(s => s.done);
+            mod.completed = allDone;
+            if (allDone) {
+                mod.mastery = 'إتقان كامل';
+            } else if (mod.subtasks.some(s => s.done) && mod.mastery === 'لم يبدأ') {
+                mod.mastery = 'قيد التعلم';
+            }
+
+            persistState();
+            renderDashboard();
+            renderRoadmap();
+        }
+
+        function toggleModuleExpand(stageId, modId) {
+            const st = state.stages.find(s => s.id === stageId);
+            const mod = st?.modules.find(m => m.id === modId);
+            if (!mod) return;
+            mod.expanded = !mod.expanded;
+            persistState();
+            renderRoadmap();
+        }
+
+        function setMastery(stageId, modId, lvl) {
+            const st = state.stages.find(s => s.id === stageId);
+            const mod = st?.modules.find(m => m.id === modId);
+            if (!mod) return;
+            mod.mastery = lvl;
+            persistState();
+            renderDashboard();
+            renderRoadmap();
+        }
+
+        function updateNotes(stageId, modId, val) {
+            const st = state.stages.find(s => s.id === stageId);
+            const mod = st?.modules.find(m => m.id === modId);
+            if (!mod) return;
+            mod.notes = val;
+            const now = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+            mod.savedTime = now;
+            persistState();
+
+            const label = document.getElementById('saved-time-' + modId);
+            if (label) label.textContent = 'تم الحفظ تلقائياً (' + now + ')';
+        }
+
+        function addLink(stageId, modId) {
+            const st = state.stages.find(s => s.id === stageId);
+            const mod = st?.modules.find(m => m.id === modId);
+            if (!mod) return;
+
+            const tEl = document.getElementById('ltitle-' + modId);
+            const uEl = document.getElementById('lurl-' + modId);
+            const urlVal = (uEl?.value || '').trim();
+            const titleVal = (tEl?.value || '').trim();
+            if (!urlVal) return;
+
+            if (!Array.isArray(mod.links)) mod.links = [];
+            mod.links.push({ title: titleVal || urlVal, url: urlVal });
+            persistState();
+            renderRoadmap();
+        }
+
+        function removeLink(stageId, modId, idx) {
+            const st = state.stages.find(s => s.id === stageId);
+            const mod = st?.modules.find(m => m.id === modId);
+            if (!mod || !Array.isArray(mod.links)) return;
+            mod.links.splice(idx, 1);
+            persistState();
+            renderRoadmap();
+        }
+
+        // View 2: Summary Table
+        function renderSummaryTable() {
+            const tbody = document.getElementById('summaryTableBody');
+            if (!tbody) return;
+
+            tbody.innerHTML = state.stages.map(st => {
+                const sStats = getStageStats(st);
+                return `
+                    <tr>
+                        <td style="font-weight: 800; color: var(--text-primary);">
+                            <span class="stage-dot" style="background: ${st.colorHex};"></span>
+                            ${escapeHtml(st.shortTitle)}
+                        </td>
+                        <td><span class="badge-pill badge-none">${escapeHtml(st.duration)}</span></td>
+                        <td>
+                            <div style="display: flex; flex-wrap: wrap; gap: 0.35rem;">
+                                ${st.tools.map(t => `<span class="tool-badge ltr" style="border-color: ${st.colorHex}55; color: ${st.colorHex};">${escapeHtml(t)}</span>`).join('')}
+                            </div>
+                        </td>
+                        <td style="font-weight: 700;">
+                            ${st.deliverableDone ? '✅ ' : ''}${escapeHtml(st.deliverable)}
+                        </td>
+                        <td style="min-width: 165px;">
+                            <div style="display: flex; align-items: center; gap: 0.55rem;">
+                                <div class="progress-bg" style="flex: 1;">
+                                    <div class="progress-bar-fill" style="width: ${sStats.pct}%; background: ${st.gradCss};"></div>
+                                </div>
+                                <span class="ltr" style="font-weight: 800; color: ${st.colorHex};">${sStats.pct}%</span>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // View 3: Learning Log & Export
+        function renderJournal() {
+            const container = document.getElementById('journalContainer');
+            if (!container) return;
+
+            let anyContent = false;
+            const html = state.stages.map(st => {
+                const relevantMods = st.modules.filter(m =>
+                    m.completed ||
+                    (m.notes && m.notes.trim().length > 0) ||
+                    (m.links && m.links.length > 0) ||
+                    m.subtasks.some(s => s.done)
+                );
+
+                if (relevantMods.length === 0 && !st.deliverableDone) return '';
+                anyContent = true;
+
+                return `
+                    <div style="margin-bottom: 1.75rem;">
+                        <h3 style="font-size: 1.1rem; font-weight: 900; color: ${st.colorHex}; padding-bottom: 0.45rem; border-bottom: 1px solid var(--border-subtle);">
+                            ${escapeHtml(st.title)} ${st.deliverableDone ? '— [المخرج العملي مكتمل]' : ''}
+                        </h3>
+                        ${relevantMods.map(m => {
+                            const doneSubs = m.subtasks.filter(s => s.done).length;
+                            return `
+                                <div class="log-card">
+                                    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; align-items: center;">
+                                        <strong style="font-size: 1rem;">${m.completed ? '✅' : '📌'} ${escapeHtml(m.title)}</strong>
+                                        <div style="display: flex; gap: 0.45rem; align-items: center;">
+                                            <span class="badge-pill badge-prog">${escapeHtml(m.mastery)}</span>
+                                            <span class="badge-pill badge-none ltr">${doneSubs}/${m.subtasks.length}</span>
+                                        </div>
+                                    </div>
+                                    ${m.notes && m.notes.trim() ? `
+                                        <div class="log-note-box">${escapeHtml(m.notes.trim())}</div>
+                                    ` : `<div style="font-size: 0.82rem; color: var(--text-muted);">لم يتم تدوين ملاحظات لهذه المهارة بعد.</div>`}
+                                    ${m.links && m.links.length > 0 ? `
+                                        <div class="saved-links-list">
+                                            ${m.links.map(l => {
+                                                const href = /^https?:\/\//i.test(l.url) ? l.url : 'https://' + l.url;
+                                                return `<span class="saved-link-tag"><a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.title || l.url)} ↗</a></span>`;
+                                            }).join('')}
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            }).join('');
+
+            if (!anyContent) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 2.5rem 1rem; border: 1.5px dashed var(--border-main); border-radius: 16px; color: var(--text-muted);">
+                        <p style="font-weight: 800; color: var(--text-primary); margin-bottom: 0.35rem;">سجل التعلم فارغ حالياً</p>
+                        <p style="font-size: 0.88rem;">ابدأ بإنجاز المهام أو كتابة ملاحظاتك تحت أي مهارة في الخارطة التفاعلية وستظهر هنا تلقائياً.</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = html;
+            }
+        }
+
+        function generateMarkdownReport() {
+            const stats = getGlobalStats();
+            let md = `# خارطة طريق مهندس البيانات | BIS الى Senior Data Engineer — Ahmed Salama\n\n`;
+            md += `- **Name:** Ahmed Salama\n`;
+            md += `- **Track:** BIS → Senior Data Engineer\n`;
+            md += `- **Export Date:** ${new Date().toLocaleDateString('en-CA')}\n`;
+            md += `- **Overall Readiness:** ${stats.pct}%\n`;
+            md += `- **Completed Stages:** ${stats.stagesDone} / ${stats.stagesTotal}\n`;
+            md += `- **Completed Modules:** ${stats.modulesDone} / ${stats.modulesTotal}\n`;
+            md += `- **Completed Practical Tasks:** ${stats.subtasksDone} / ${stats.subtasksTotal}\n`;
+            md += `- **50 SQL Problems Challenge:** ${state.sqlSolved} / 50\n\n---\n\n`;
+
+            state.stages.forEach(st => {
+                md += `## ${st.title} (${st.duration})\n`;
+                md += `- **المخرج العملي المطلوب:** ${st.deliverableDone ? '[x]' : '[ ]'} ${st.deliverable}\n\n`;
+                st.modules.forEach(m => {
+                    md += `### ${m.completed ? '[x]' : '[ ]'} ${m.title} — [${m.mastery}]\n`;
+                    m.subtasks.forEach(s => {
+                        md += `- ${s.done ? '[x]' : '[ ]'} ${s.text}\n`;
+                    });
+                    if (m.notes && m.notes.trim()) {
+                        md += `\n**ما تعلمته من هذه المهارة:**\n${m.notes.trim()}\n`;
+                    }
+                    if (m.links && m.links.length > 0) {
+                        md += `\n**الروابط والمصادر:**\n`;
+                        m.links.forEach(l => {
+                            md += `- [${l.title || l.url}](${l.url})\n`;
+                        });
+                    }
+                    md += `\n`;
+                });
+                md += `---\n\n`;
+            });
+            return md;
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toastMessage');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            setTimeout(() => el.classList.add('hidden'), 3200);
+        }
+
+        function copyMarkdownReport() {
+            const md = generateMarkdownReport();
+            const ta = document.createElement('textarea');
+            ta.value = md;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('تم نسخ التقرير الكامل بصيغة Markdown إلى الحافظة!');
+        }
+
+        function downloadMarkdownFile() {
+            const md = generateMarkdownReport();
+            const blob = new Blob([md], { type: 'text/markdown;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Ahmed_Salama_BIS_to_Senior_Data_Engineer_${new Date().toISOString().slice(0, 10)}.md`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('تم تحميل ملف التقرير (.md) بنجاح!');
+        }
+
+        function exportJsonFile() {
+            const payload = {
+                owner: 'Ahmed Salama',
+                track: 'BIS to Senior Data Engineer',
+                exportedAt: new Date().toISOString(),
+                stages: state.stages,
+                sqlSolved: state.sqlSolved
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Ahmed_Salama_Roadmap_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('تم تصدير النسخة الاحتياطية (JSON) بنجاح!');
+        }
+
+        function importJsonFile(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (data && Array.isArray(data.stages)) {
+                        state.stages = data.stages;
+                        if (typeof data.sqlSolved === 'number') state.sqlSolved = data.sqlSolved;
+                        persistState();
+                        renderAll();
+                        showToast('تم استيراد النسخة الاحتياطية واستعادة بياناتك بنجاح!');
+                    }
+                } catch (err) {
+                    showToast('تعذر قراءة الملف؛ يرجى اختيار ملف JSON صالح.');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        // Confirmation Modal Handlers
+        function openResetModal() {
+            const modal = document.getElementById('resetModal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById('resetModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function confirmResetAll() {
+            state.stages = JSON.parse(JSON.stringify(INITIAL_STAGES));
+            state.sqlSolved = 0;
+            state.studyDays = 0;
+            state.poll = {
+                selectedOption: '',
+                highlights: [],
+                reflection: '',
+                submitted: false,
+                submittedAt: ''
+            };
+            persistState();
+            renderAll();
+            closeResetModal();
+            showToast('تمت إعادة ضبط الخارطة بالكامل.');
+        }
+
+        // ==================== INTERACTIVE CAREER POLL LOGIC ====================
+        function selectPollOption(optionId) {
+            state.poll.selectedOption = optionId;
+            const msgEl = document.getElementById('pollValidationMsg');
+            if (msgEl) msgEl.textContent = '';
+            renderCareerPoll();
+        }
+
+        function togglePollHighlight(chipLabel) {
+            const idx = state.poll.highlights.indexOf(chipLabel);
+            if (idx > -1) state.poll.highlights.splice(idx, 1);
+            else state.poll.highlights.push(chipLabel);
+            renderCareerPoll();
+        }
+
+        function submitCareerPoll() {
+            if (!state.poll.selectedOption) {
+                const msgEl = document.getElementById('pollValidationMsg');
+                if (msgEl) msgEl.textContent = 'من فضلك اختر أحد التقييمات الخمسة أولاً قبل التسجيل.';
+                return;
+            }
+            const refInput = document.getElementById('pollReflectionInput');
+            state.poll.reflection = refInput ? refInput.value.trim() : state.poll.reflection;
+            state.poll.submitted = true;
+            state.poll.submittedAt = new Date().toLocaleString('ar-EG', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            persistState();
+            renderCareerPoll();
+        }
+
+        function editCareerPoll() {
+            state.poll.submitted = false;
+            renderCareerPoll();
+        }
+
+        function renderCareerPoll() {
+            const formView = document.getElementById('pollFormView');
+            const resultView = document.getElementById('pollResultView');
+            if (!formView || !resultView) return;
+
+            if (state.poll.submitted && state.poll.selectedOption) {
+                const chosen = POLL_OPTIONS.find(o => o.id === state.poll.selectedOption) || POLL_OPTIONS[0];
+                formView.classList.add('hidden');
+                resultView.classList.remove('hidden');
+
+                resultView.innerHTML = `
+                    <div class="poll-result-card">
+                        <div class="poll-result-top">
+                            <div>
+                                <div style="font-size: 0.8rem; font-weight: 800; color: #10b981; margin-bottom: 0.25rem;">
+                                    ✅ تم تسجيل تقييمك بنجاح • <span class="ltr">${escapeHtml(state.poll.submittedAt)}</span>
+                                </div>
+                                <h3 style="font-size: 1.2rem; font-weight: 900; color: var(--text-primary);">
+                                    ${escapeHtml(chosen.title)}
+                                </h3>
+                                <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 0.15rem;">
+                                    ${escapeHtml(chosen.desc)}
+                                </p>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.65rem;">
+                                <span class="poll-score-pill ltr">Impact: ${chosen.score}%</span>
+                                <button type="button" class="btn btn-secondary" onclick="editCareerPoll()">تعديل إجابتي</button>
+                            </div>
+                        </div>
+
+                        <div class="progress-bg" style="height: 10px;">
+                            <div class="progress-bar-fill" style="width: ${chosen.score}%; background: linear-gradient(90deg, #3b82f6, #8b5cf6, #10b981);"></div>
+                        </div>
+
+                        ${state.poll.highlights.length > 0 ? `
+                            <div>
+                                <div style="font-size: 0.82rem; font-weight: 800; color: var(--text-muted); margin-bottom: 0.45rem;">أبرز العناصر المؤثرة في رحلتك:</div>
+                                <div class="poll-chips-row">
+                                    ${state.poll.highlights.map(h => `<span class="poll-chip active" style="cursor: default;">✓ ${escapeHtml(h)}</span>`).join('')}
+                                </div>
+                            </div>
+                        ` : ''}
+
+                        ${state.poll.reflection ? `
+                            <div class="log-note-box">
+                                <strong style="color: #60a5fa; display: block; margin-bottom: 0.25rem;">رسالتك لنفسك في الرحلة القادمة:</strong>
+                                ${escapeHtml(state.poll.reflection)}
+                            </div>
+                        ` : ''}
+
+                        <div class="poll-encourage-box">
+                            ${escapeHtml(chosen.message)}
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            resultView.classList.add('hidden');
+            formView.classList.remove('hidden');
+
+            const optionsGrid = document.getElementById('pollOptionsGrid');
+            if (optionsGrid) {
+                optionsGrid.innerHTML = POLL_OPTIONS.map(opt => {
+                    const isSel = state.poll.selectedOption === opt.id;
+                    return `
+                        <button type="button" class="poll-option-card ${isSel ? 'selected' : ''}" onclick="selectPollOption('${opt.id}')">
+                            <div class="poll-option-main">
+                                <span class="poll-option-title">${escapeHtml(opt.title)}</span>
+                                <span class="poll-option-desc">${escapeHtml(opt.desc)}</span>
+                            </div>
+                            <span class="poll-check-circle" aria-hidden="true">✓</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            const highlightsRow = document.getElementById('pollHighlightsRow');
+            if (highlightsRow) {
+                highlightsRow.innerHTML = POLL_HIGHLIGHTS.map(chip => {
+                    const isActive = state.poll.highlights.includes(chip);
+                    return `
+                        <button type="button" class="poll-chip ${isActive ? 'active' : ''}" onclick="togglePollHighlight('${chip}')">
+                            ${isActive ? '✓ ' : '+ '}${escapeHtml(chip)}
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            const refInput = document.getElementById('pollReflectionInput');
+            if (refInput && document.activeElement !== refInput) {
+                refInput.value = state.poll.reflection || '';
+            }
+        }
+
+        function renderAll() {
+            renderDashboard();
+            renderRoadmap();
+            renderSummaryTable();
+            renderJournal();
+            renderCareerPoll();
+        }
+    </script>
+
 </body>
 </html>
