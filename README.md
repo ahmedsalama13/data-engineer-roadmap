@@ -134,19 +134,7 @@
 
 <br /><br />
 
-<!-- Contribution Activity Graph -->
-<h3>📈 Commit Activity Graph</h3>
-<a href="https://github.com/ahmedsalama13">
-  <img width="95%" src="https://github-readme-activity-graph.vercel.app/graph?username=ahmedsalama13&bg_color=131c31&color=60a5fa&line=8b5cf6&point=10b981&area=true&area_color=3b82f6&hide_border=true" alt="Ahmed Salama Activity Graph" />
-</a>
 
-<br /><br />
-
-<!-- GitHub Trophies Card -->
-<h3>🏆 GitHub Trophies</h3>
-<a href="https://github.com/ahmedsalama13">
-  <img width="95%" src="https://github-profile-trophy.vercel.app/?username=ahmedsalama13&theme=tokyonight&no-frame=true&no-bg=true&margin-w=8&margin-h=8&column=7" alt="Ahmed Salama GitHub Trophies" />
-</a>
 
 </div>
 
@@ -356,12 +344,12 @@ flowchart LR
       <td align="center" width="50%">
         <strong>📘 Learning Journal & Export</strong>
         <br /><br />
-        <img src="./screenshots/journal-export.png" alt="Learning Journal and Export" width="100%" />
+        <img src="./screenshots/journal.jpeg" alt="Learning Journal and Export" width="100%" />
       </td>
       <td align="center" width="50%">
         <strong>📊 Career Impact Poll</strong>
         <br /><br />
-        <img src="./screenshots/career-poll.png" alt="Interactive Career Impact Poll" width="100%" />
+        <img src="./screenshots/poll.jpeg" alt="Interactive Career Impact Poll" width="100%" />
       </td>
     </tr>
   </table>
