@@ -414,11 +414,11 @@ data-engineer-roadmap/
     <img src="https://img.shields.io/badge/GitHub-ahmedsalama13-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
   </a>
   <!-- 🔗 Replace YOUR_LINKEDIN with your LinkedIn username -->
-  <a href="https://linkedin.com/in/YOUR_LINKEDIN">
+  <a href="https://www.linkedin.com/in/ahmed-salama-604374453">
     <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
   </a>
   <!-- 📧 Replace YOUR_EMAIL@gmail.com with your actual email -->
-  <a href="mailto:YOUR_EMAIL@gmail.com">
+  <a href="mailto:engineer7737@gmail.com @gmail.com">
     <img src="https://img.shields.io/badge/Email-Contact_Me-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
   </a>
 </p>
