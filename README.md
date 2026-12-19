@@ -92,9 +92,9 @@
 <div align="center">
   <!-- GitHub automatically switches between Dark & Light screenshot based on viewer's theme -->
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./screenshots/dashboard-dark.png" />
-    <source media="(prefers-color-scheme: light)" srcset="./screenshots/dashboard-light.png" />
-    <img src="./screenshots/dashboard-dark.png" alt="Data Engineer Roadmap Live Dashboard Preview" width="95%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./screenshots/dark-web.jpeg" />
+    <source media="(prefers-color-scheme: light)" srcset="./screenshots/light-web.jpeg" />
+    <img src="./screenshots/dark-web.jpeg" alt="Data Engineer Roadmap Live Dashboard Preview" width="95%" />
   </picture>
   <p><sub>✨ تتبدّل صورة المعاينة تلقائياً حسب وضع GitHub الخاص بك (<strong>Dark Mode</strong> أو <strong>Light Mode</strong>) بمجرد إضافة الصور داخل مجلد <code>screenshots/</code>.</sub></p>
 </div>
@@ -330,26 +330,26 @@ flowchart LR
   <table>
     <tr>
       <td align="center" width="50%">
-        <strong>🌙 Dashboard — Dark Mode</strong>
+        <strong>🌙 Web — Dark Mode</strong>
         <br /><br />
-        <img src="./screenshots/dashboard-dark.png" alt="Dashboard Dark Mode" width="100%" />
+        <img src="./screenshots/dark-web.jpeg" alt="Web Dark Mode" width="100%" />
       </td>
       <td align="center" width="50%">
-        <strong>☀️ Dashboard — Light Mode</strong>
+        <strong>☀️ Web — Light Mode</strong>
         <br /><br />
-        <img src="./screenshots/dashboard-light.png" alt="Dashboard Light Mode" width="100%" />
+        <img src="./screenshots/light-web.jpeg" alt="Web Light Mode" width="100%" />
       </td>
     </tr>
     <tr>
       <td align="center" width="50%">
-        <strong>🗺️ Interactive Roadmap & Checklists</strong>
+        <strong>📱 Mobile _ Dark Mode</strong>
         <br /><br />
-        <img src="./screenshots/interactive-roadmap.png" alt="Interactive Roadmap View" width="100%" />
+        <img src="./screenshots/dark-mobile.jpeg" alt="Mobile Dark Mode" width="55%" />
       </td>
       <td align="center" width="50%">
-        <strong>📅 Summary Timeline Table</strong>
+        <strong>📱 Mobile Light Mode</strong>
         <br /><br />
-        <img src="./screenshots/summary-table.png" alt="Summary Timeline Table" width="100%" />
+        <img src="./screenshots/light-mobile.jpeg" alt="Mobile Light Mode" width="55%" />
       </td>
     </tr>
     <tr>
