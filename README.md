@@ -340,18 +340,8 @@ flowchart LR
         <img src="./screenshots/light-mobile.jpeg" alt="Mobile Light Mode" width="55%" />
       </td>
     </tr>
-    <tr>
-      <td align="center" width="50%">
-        <strong>📘 Learning Journal & Export</strong>
-        <br /><br />
-        <img src="./screenshots/journal.jpeg" alt="Learning Journal and Export" width="100%" />
-      </td>
-      <td align="center" width="50%">
-        <strong>📊 Career Impact Poll</strong>
-        <br /><br />
-        <img src="./screenshots/poll.jpeg" alt="Interactive Career Impact Poll" width="100%" />
-      </td>
-    </tr>
+
+  
   </table>
 </div>
 
