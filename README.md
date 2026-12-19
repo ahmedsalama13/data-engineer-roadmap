@@ -354,12 +354,10 @@ data-engineer-roadmap/
 ├── index.html                  # Main standalone interactive app (renamed from shim.html)
 ├── README.md                   # Project documentation
 └── screenshots/                # Create this folder and place your screenshots here
-    ├── dashboard-dark.png
-    ├── dashboard-light.png
-    ├── interactive-roadmap.png
-    ├── summary-table.png
-    ├── journal-export.png
-    └── career-poll.png
+    ├── dark-web.jpeg
+    ├── light-web.jpeg
+    ├── dark-mobile.jpeg
+    ├── light-mobile.jpeg
 ```
 
 ---
