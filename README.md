@@ -330,12 +330,12 @@ flowchart LR
     </tr>
     <tr>
       <td align="center" width="50%">
-        <strong>📱 Mobile _ Dark Mode</strong>
+        <strong>📱 Mobile — Dark Mode</strong>
         <br /><br />
         <img src="./screenshots/dark-mobile.jpeg" alt="Mobile Dark Mode" width="55%" />
       </td>
       <td align="center" width="50%">
-        <strong>📱 Mobile _ Light Mode</strong>
+        <strong>📱 Mobile — Light Mode</strong>
         <br /><br />
         <img src="./screenshots/light-mobile.jpeg" alt="Mobile Light Mode" width="55%" />
       </td>
